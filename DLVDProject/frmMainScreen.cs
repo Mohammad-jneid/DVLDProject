@@ -82,5 +82,17 @@ namespace DLVDProject
         {
 
         }
+
+        private void localLicensesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAdd_UpdateLocalDriving frmAdd_ = new frmAdd_UpdateLocalDriving(-1);
+            frmAdd_.ShowDialog();   
+        }
+
+        private void localDrivingLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmLocalDrivingLesencesApp frmListTestTypes = new frmLocalDrivingLesencesApp();  
+            frmListTestTypes.ShowDialog();  
+        }
     }
 }

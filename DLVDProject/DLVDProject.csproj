@@ -47,6 +47,9 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>DLVDProject.Program</StartupObject>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
@@ -62,64 +65,78 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Add_UpdateLocalDriving.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Add_UpdateLocalDriving.Designer.cs">
-      <DependentUpon>Add_UpdateLocalDriving.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ctrShowPersonDetails.cs">
+    <Compile Include="GlobalClass\clsGlobalClass.cs" />
+    <Compile Include="Tests\vision\ctrVisionTestApp.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ctrShowPersonDetails.Designer.cs">
+    <Compile Include="Tests\vision\ctrVisionTestApp.Designer.cs">
+      <DependentUpon>ctrVisionTestApp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Applications\enApplicationsType.cs" />
+    <Compile Include="Driver\frmAdd_UpdateLocalDriving.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Driver\frmAdd_UpdateLocalDriving.Designer.cs">
+      <DependentUpon>frmAdd_UpdateLocalDriving.cs</DependentUpon>
+    </Compile>
+    <Compile Include="People\ctrShowPersonDetails.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="People\ctrShowPersonDetails.Designer.cs">
       <DependentUpon>ctrShowPersonDetails.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmAdd_UpdateUser.cs">
+    <Compile Include="People\frmAdd_UpdateUser.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmAdd_UpdateUser.Designer.cs">
+    <Compile Include="People\frmAdd_UpdateUser.Designer.cs">
       <DependentUpon>frmAdd_UpdateUser.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmAdd_UpdatePerson.cs">
+    <Compile Include="People\frmAdd_UpdatePerson.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmAdd_UpdatePerson.Designer.cs">
+    <Compile Include="People\frmAdd_UpdatePerson.Designer.cs">
       <DependentUpon>frmAdd_UpdatePerson.cs</DependentUpon>
     </Compile>
-    <Compile Include="ctrAdd_UpdatePerson.cs">
+    <Compile Include="People\ctrAdd_UpdatePerson.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ctrAdd_UpdatePerson.Designer.cs">
+    <Compile Include="People\ctrAdd_UpdatePerson.Designer.cs">
       <DependentUpon>ctrAdd_UpdatePerson.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmListTestTypes.cs">
+    <Compile Include="Tests\frmListTestTypes.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmListTestTypes.Designer.cs">
+    <Compile Include="Tests\frmListTestTypes.Designer.cs">
       <DependentUpon>frmListTestTypes.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmApplicationTypes.cs">
+    <Compile Include="Applications\frmApplicationTypes.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmApplicationTypes.Designer.cs">
+    <Compile Include="Applications\frmApplicationTypes.Designer.cs">
       <DependentUpon>frmApplicationTypes.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmChangePassword.cs">
+    <Compile Include="Login\frmChangePassword.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmChangePassword.Designer.cs">
+    <Compile Include="Login\frmChangePassword.Designer.cs">
       <DependentUpon>frmChangePassword.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmEditApplicationsTypes.cs">
+    <Compile Include="Applications\frmEditApplicationsTypes.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmEditApplicationsTypes.Designer.cs">
+    <Compile Include="Applications\frmEditApplicationsTypes.Designer.cs">
       <DependentUpon>frmEditApplicationsTypes.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmLoginScreen.cs">
+    <Compile Include="Driver\frmLocalDrivingLesencesApp.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmLoginScreen.Designer.cs">
+    <Compile Include="Driver\frmLocalDrivingLesencesApp.Designer.cs">
+      <DependentUpon>frmLocalDrivingLesencesApp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Login\frmLoginScreen.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Login\frmLoginScreen.Designer.cs">
       <DependentUpon>frmLoginScreen.cs</DependentUpon>
     </Compile>
     <Compile Include="frmMainScreen.cs">
@@ -128,85 +145,124 @@
     <Compile Include="frmMainScreen.Designer.cs">
       <DependentUpon>frmMainScreen.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmManagePeople.cs">
+    <Compile Include="People\frmManagePeople.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmManagePeople.Designer.cs">
+    <Compile Include="People\frmManagePeople.Designer.cs">
       <DependentUpon>frmManagePeople.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmManageUser.cs">
+    <Compile Include="People\frmManageUser.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmManageUser.Designer.cs">
+    <Compile Include="People\frmManageUser.Designer.cs">
       <DependentUpon>frmManageUser.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmShowPersonDetails.cs">
+    <Compile Include="People\frmShowPersonDetails.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmShowPersonDetails.Designer.cs">
+    <Compile Include="People\frmShowPersonDetails.Designer.cs">
       <DependentUpon>frmShowPersonDetails.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmShowUserDetails.cs">
+    <Compile Include="People\frmShowUserDetails.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmShowUserDetails.Designer.cs">
+    <Compile Include="People\frmShowUserDetails.Designer.cs">
       <DependentUpon>frmShowUserDetails.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmUpdateManageTestTypes.cs">
+    <Compile Include="Tests\vision\frmTakeTest.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmUpdateManageTestTypes.Designer.cs">
-      <DependentUpon>frmUpdateManageTestTypes.cs</DependentUpon>
+    <Compile Include="Tests\vision\frmTakeTest.Designer.cs">
+      <DependentUpon>frmTakeTest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Tests\frmUpdateTestTypes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Tests\frmUpdateTestTypes.Designer.cs">
+      <DependentUpon>frmUpdateTestTypes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Tests\vision\frmVisiionTest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Tests\vision\frmVisiionTest.Designer.cs">
+      <DependentUpon>frmVisiionTest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Tests\vision\frmVisionTestApp.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Tests\vision\frmVisionTestApp.Designer.cs">
+      <DependentUpon>frmVisionTestApp.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="Add_UpdateLocalDriving.resx">
-      <DependentUpon>Add_UpdateLocalDriving.cs</DependentUpon>
+    <Compile Include="Tests\Writing\frmWritingTest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Tests\Writing\frmWritingTest.Designer.cs">
+      <DependentUpon>frmWritingTest.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Tests\vision\ctrVisionTestApp.resx">
+      <DependentUpon>ctrVisionTestApp.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ctrShowPersonDetails.resx">
+    <EmbeddedResource Include="Driver\frmAdd_UpdateLocalDriving.resx">
+      <DependentUpon>frmAdd_UpdateLocalDriving.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="People\ctrShowPersonDetails.resx">
       <DependentUpon>ctrShowPersonDetails.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmAdd_UpdateUser.resx">
+    <EmbeddedResource Include="People\frmAdd_UpdateUser.resx">
       <DependentUpon>frmAdd_UpdateUser.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmAdd_UpdatePerson.resx">
+    <EmbeddedResource Include="People\frmAdd_UpdatePerson.resx">
       <DependentUpon>frmAdd_UpdatePerson.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ctrAdd_UpdatePerson.resx">
+    <EmbeddedResource Include="People\ctrAdd_UpdatePerson.resx">
       <DependentUpon>ctrAdd_UpdatePerson.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmListTestTypes.resx">
+    <EmbeddedResource Include="Tests\frmListTestTypes.resx">
       <DependentUpon>frmListTestTypes.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmApplicationTypes.resx">
+    <EmbeddedResource Include="Applications\frmApplicationTypes.resx">
       <DependentUpon>frmApplicationTypes.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmChangePassword.resx">
+    <EmbeddedResource Include="Login\frmChangePassword.resx">
       <DependentUpon>frmChangePassword.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmEditApplicationsTypes.resx">
+    <EmbeddedResource Include="Applications\frmEditApplicationsTypes.resx">
       <DependentUpon>frmEditApplicationsTypes.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmLoginScreen.resx">
+    <EmbeddedResource Include="Driver\frmLocalDrivingLesencesApp.resx">
+      <DependentUpon>frmLocalDrivingLesencesApp.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Login\frmLoginScreen.resx">
       <DependentUpon>frmLoginScreen.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmMainScreen.resx">
       <DependentUpon>frmMainScreen.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmManagePeople.resx">
+    <EmbeddedResource Include="People\frmManagePeople.resx">
       <DependentUpon>frmManagePeople.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmManageUser.resx">
+    <EmbeddedResource Include="People\frmManageUser.resx">
       <DependentUpon>frmManageUser.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmShowPersonDetails.resx">
+    <EmbeddedResource Include="People\frmShowPersonDetails.resx">
       <DependentUpon>frmShowPersonDetails.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmShowUserDetails.resx">
+    <EmbeddedResource Include="People\frmShowUserDetails.resx">
       <DependentUpon>frmShowUserDetails.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmUpdateManageTestTypes.resx">
-      <DependentUpon>frmUpdateManageTestTypes.cs</DependentUpon>
+    <EmbeddedResource Include="Tests\vision\frmTakeTest.resx">
+      <DependentUpon>frmTakeTest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Tests\frmUpdateTestTypes.resx">
+      <DependentUpon>frmUpdateTestTypes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Tests\vision\frmVisiionTest.resx">
+      <DependentUpon>frmVisiionTest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Tests\vision\frmVisionTestApp.resx">
+      <DependentUpon>frmVisionTestApp.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -218,6 +274,9 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="Tests\Writing\frmWritingTest.resx">
+      <DependentUpon>frmWritingTest.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -281,7 +340,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Icons\Icons\user %281%29.png" />
-    <Content Include="LoginInfo.txt" />
+    <Content Include="Login\LoginInfo.txt" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
@@ -294,6 +353,9 @@
       <ProductName>.NET Framework 3.5 SP1</ProductName>
       <Install>false</Install>
     </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="License\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

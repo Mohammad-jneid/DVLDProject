@@ -38,6 +38,35 @@ namespace DVLD_DataAccessLayer
             return dt;
         }
 
+
+        public static DataTable GetDataTestType()
+        {
+            DataTable dt = new DataTable();
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionstring);
+            string query = @"select * from TestTypes
+";
+            SqlCommand command = new SqlCommand(query, connection);
+            //  command.Parameters.AddWithValue("Account_Number",AccountNumber);
+            try
+            {
+                connection.Open();
+                SqlDataReader Reader = command.ExecuteReader();
+                if (Reader.HasRows)
+                {
+                    dt.Load(Reader);
+                }
+                Reader.Close();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error " + ex.ToString());
+            }
+            finally
+            { connection.Close(); }
+            return dt;
+        }
+
+
         public static bool GetInfoByID(ref int ApplicationTypeID ,ref string ApplicationTypeTitle ,ref double ApplicationFees )
         {
             bool IsFound = false;

@@ -47,6 +47,10 @@ namespace DLVDProject
         {
             return _UpdateApplicationTypes();
         }
+        public static DataTable GetDataTestType()
+        {
+            return clsApplicationTypesData.GetDataTestType();
+        }
         public static DataTable GetData()
         {
             return clsApplicationTypesData.GetData();
