@@ -30,13 +30,12 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmAdd_UpdateUser));
-            this.lbSave = new System.Windows.Forms.Button();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.tbPersonInfo = new System.Windows.Forms.TabPage();
             this.btnNext = new System.Windows.Forms.Button();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.mtbFiltertext = new System.Windows.Forms.MaskedTextBox();
             this.btnAddUser = new System.Windows.Forms.Button();
+            this.mtbFiltertext = new System.Windows.Forms.MaskedTextBox();
             this.cbFilter = new System.Windows.Forms.ComboBox();
             this.label1 = new System.Windows.Forms.Label();
             this.tabContbtrol1 = new System.Windows.Forms.TabControl();
@@ -46,16 +45,16 @@
             this.mtbConfermPassword = new System.Windows.Forms.MaskedTextBox();
             this.mtbPassword = new System.Windows.Forms.MaskedTextBox();
             this.label4 = new System.Windows.Forms.Label();
-            this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.lbUserID = new System.Windows.Forms.Label();
             this.lb = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
+            this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pictureBox9 = new System.Windows.Forms.PictureBox();
             this.pbGendor = new System.Windows.Forms.PictureBox();
             this.lbTiltle = new System.Windows.Forms.Label();
-            this.pictureBox13 = new System.Windows.Forms.PictureBox();
+            this.lbSave = new System.Windows.Forms.Button();
             this.btnClose = new System.Windows.Forms.Button();
             this.ctrShowDetails = new DLVDProject.ctrShowPersonDetails();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
@@ -67,22 +66,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbGendor)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox13)).BeginInit();
             this.SuspendLayout();
-            // 
-            // lbSave
-            // 
-            this.lbSave.BackColor = System.Drawing.Color.Transparent;
-            this.lbSave.Font = new System.Drawing.Font("Palatino Linotype", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbSave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lbSave.Location = new System.Drawing.Point(998, 689);
-            this.lbSave.Name = "lbSave";
-            this.lbSave.Size = new System.Drawing.Size(67, 41);
-            this.lbSave.TabIndex = 51;
-            this.lbSave.Text = "Save";
-            this.lbSave.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.lbSave.UseVisualStyleBackColor = false;
-            this.lbSave.Click += new System.EventHandler(this.lbSave_Click);
             // 
             // errorProvider1
             // 
@@ -97,31 +81,31 @@
             this.tbPersonInfo.Location = new System.Drawing.Point(4, 34);
             this.tbPersonInfo.Name = "tbPersonInfo";
             this.tbPersonInfo.Padding = new System.Windows.Forms.Padding(3);
-            this.tbPersonInfo.Size = new System.Drawing.Size(1181, 565);
+            this.tbPersonInfo.Size = new System.Drawing.Size(1176, 552);
             this.tbPersonInfo.TabIndex = 0;
             this.tbPersonInfo.Text = "Person Info";
             this.tbPersonInfo.UseVisualStyleBackColor = true;
-            this.tbPersonInfo.Click += new System.EventHandler(this.tbPersonInfo_Click);
             // 
             // btnNext
             // 
             this.btnNext.BackColor = System.Drawing.Color.Transparent;
             this.btnNext.Font = new System.Drawing.Font("Palatino Linotype", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnNext.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnNext.Location = new System.Drawing.Point(868, 505);
+            this.btnNext.Image = global::DLVDProject.Properties.Resources.Next_32;
+            this.btnNext.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnNext.Location = new System.Drawing.Point(826, 505);
             this.btnNext.Name = "btnNext";
-            this.btnNext.Size = new System.Drawing.Size(67, 41);
+            this.btnNext.Size = new System.Drawing.Size(109, 41);
             this.btnNext.TabIndex = 53;
             this.btnNext.Text = "Next";
-            this.btnNext.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnNext.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnNext.UseVisualStyleBackColor = false;
             this.btnNext.TextChanged += new System.EventHandler(this.btnNext_Click);
             this.btnNext.Click += new System.EventHandler(this.btnNext_Click);
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.mtbFiltertext);
             this.groupBox2.Controls.Add(this.btnAddUser);
+            this.groupBox2.Controls.Add(this.mtbFiltertext);
             this.groupBox2.Controls.Add(this.cbFilter);
             this.groupBox2.Controls.Add(this.label1);
             this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -131,7 +115,16 @@
             this.groupBox2.TabIndex = 2;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Filter";
-            this.groupBox2.Enter += new System.EventHandler(this.groupBox2_Enter);
+            // 
+            // btnAddUser
+            // 
+            this.btnAddUser.Image = global::DLVDProject.Properties.Resources.Add_Person_401;
+            this.btnAddUser.Location = new System.Drawing.Point(715, 39);
+            this.btnAddUser.Name = "btnAddUser";
+            this.btnAddUser.Size = new System.Drawing.Size(63, 52);
+            this.btnAddUser.TabIndex = 57;
+            this.btnAddUser.UseVisualStyleBackColor = true;
+            this.btnAddUser.Click += new System.EventHandler(this.btnAddUser_Click);
             // 
             // mtbFiltertext
             // 
@@ -140,22 +133,9 @@
             this.mtbFiltertext.Name = "mtbFiltertext";
             this.mtbFiltertext.Size = new System.Drawing.Size(321, 38);
             this.mtbFiltertext.TabIndex = 56;
-            this.mtbFiltertext.MaskInputRejected += new System.Windows.Forms.MaskInputRejectedEventHandler(this.mtbFiltertext_MaskInputRejected);
             this.mtbFiltertext.Click += new System.EventHandler(this.mtbFiltertext_TextChanged);
             this.mtbFiltertext.TextChanged += new System.EventHandler(this.mtbFiltertext_TextChanged);
             this.mtbFiltertext.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.mtbFiltertext_KeyPress);
-            // 
-            // btnAddUser
-            // 
-            this.btnAddUser.BackColor = System.Drawing.Color.Gainsboro;
-            this.btnAddUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAddUser.Image = ((System.Drawing.Image)(resources.GetObject("btnAddUser.Image")));
-            this.btnAddUser.Location = new System.Drawing.Point(733, 21);
-            this.btnAddUser.Name = "btnAddUser";
-            this.btnAddUser.Size = new System.Drawing.Size(58, 62);
-            this.btnAddUser.TabIndex = 54;
-            this.btnAddUser.UseVisualStyleBackColor = false;
-            this.btnAddUser.Click += new System.EventHandler(this.btnAddUser_Click);
             // 
             // cbFilter
             // 
@@ -189,11 +169,11 @@
             this.tabContbtrol1.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tabContbtrol1.ImeMode = System.Windows.Forms.ImeMode.Off;
             this.tabContbtrol1.ItemSize = new System.Drawing.Size(190, 30);
-            this.tabContbtrol1.Location = new System.Drawing.Point(47, 80);
+            this.tabContbtrol1.Location = new System.Drawing.Point(12, 76);
             this.tabContbtrol1.Name = "tabContbtrol1";
             this.tabContbtrol1.Padding = new System.Drawing.Point(8, 5);
             this.tabContbtrol1.SelectedIndex = 0;
-            this.tabContbtrol1.Size = new System.Drawing.Size(1189, 603);
+            this.tabContbtrol1.Size = new System.Drawing.Size(1184, 590);
             this.tabContbtrol1.SizeMode = System.Windows.Forms.TabSizeMode.Fixed;
             this.tabContbtrol1.TabIndex = 0;
             // 
@@ -204,11 +184,11 @@
             this.tpLoginInfo.Controls.Add(this.mtbConfermPassword);
             this.tpLoginInfo.Controls.Add(this.mtbPassword);
             this.tpLoginInfo.Controls.Add(this.label4);
-            this.tpLoginInfo.Controls.Add(this.pictureBox3);
             this.tpLoginInfo.Controls.Add(this.lbUserID);
             this.tpLoginInfo.Controls.Add(this.lb);
             this.tpLoginInfo.Controls.Add(this.label3);
             this.tpLoginInfo.Controls.Add(this.label2);
+            this.tpLoginInfo.Controls.Add(this.pictureBox3);
             this.tpLoginInfo.Controls.Add(this.pictureBox1);
             this.tpLoginInfo.Controls.Add(this.pictureBox9);
             this.tpLoginInfo.Controls.Add(this.pbGendor);
@@ -216,11 +196,10 @@
             this.tpLoginInfo.Location = new System.Drawing.Point(4, 34);
             this.tpLoginInfo.Name = "tpLoginInfo";
             this.tpLoginInfo.Padding = new System.Windows.Forms.Padding(3);
-            this.tpLoginInfo.Size = new System.Drawing.Size(1181, 565);
+            this.tpLoginInfo.Size = new System.Drawing.Size(1176, 552);
             this.tpLoginInfo.TabIndex = 1;
             this.tpLoginInfo.Text = "Application Info";
             this.tpLoginInfo.UseVisualStyleBackColor = true;
-            this.tpLoginInfo.Click += new System.EventHandler(this.tpLoginInfo_Click);
             // 
             // cbIsActive
             // 
@@ -263,16 +242,6 @@
             this.label4.TabIndex = 96;
             this.label4.Text = "Confirm Password : ";
             // 
-            // pictureBox3
-            // 
-            this.pictureBox3.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox3.Image")));
-            this.pictureBox3.Location = new System.Drawing.Point(338, 291);
-            this.pictureBox3.Name = "pictureBox3";
-            this.pictureBox3.Size = new System.Drawing.Size(39, 38);
-            this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox3.TabIndex = 97;
-            this.pictureBox3.TabStop = false;
-            // 
             // lbUserID
             // 
             this.lbUserID.AutoSize = true;
@@ -309,6 +278,16 @@
             this.label2.TabIndex = 0;
             this.label2.Text = "User ID :";
             // 
+            // pictureBox3
+            // 
+            this.pictureBox3.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox3.Image")));
+            this.pictureBox3.Location = new System.Drawing.Point(338, 291);
+            this.pictureBox3.Name = "pictureBox3";
+            this.pictureBox3.Size = new System.Drawing.Size(39, 38);
+            this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox3.TabIndex = 97;
+            this.pictureBox3.TabStop = false;
+            // 
             // pictureBox1
             // 
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
@@ -344,30 +323,34 @@
             this.lbTiltle.AutoSize = true;
             this.lbTiltle.Font = new System.Drawing.Font("Microsoft Sans Serif", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbTiltle.ForeColor = System.Drawing.Color.Red;
-            this.lbTiltle.Location = new System.Drawing.Point(475, 9);
+            this.lbTiltle.Location = new System.Drawing.Point(471, 26);
             this.lbTiltle.Name = "lbTiltle";
             this.lbTiltle.Size = new System.Drawing.Size(241, 38);
             this.lbTiltle.TabIndex = 53;
             this.lbTiltle.Text = "Add New User";
-            this.lbTiltle.Click += new System.EventHandler(this.lbTiltle_Click);
             // 
-            // pictureBox13
+            // lbSave
             // 
-            this.pictureBox13.BackColor = System.Drawing.Color.Transparent;
-            this.pictureBox13.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox13.Image")));
-            this.pictureBox13.Location = new System.Drawing.Point(966, 689);
-            this.pictureBox13.Name = "pictureBox13";
-            this.pictureBox13.Size = new System.Drawing.Size(36, 41);
-            this.pictureBox13.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox13.TabIndex = 52;
-            this.pictureBox13.TabStop = false;
+            this.lbSave.BackColor = System.Drawing.Color.Transparent;
+            this.lbSave.Font = new System.Drawing.Font("Palatino Linotype", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbSave.Image = global::DLVDProject.Properties.Resources.Save_321;
+            this.lbSave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lbSave.Location = new System.Drawing.Point(931, 679);
+            this.lbSave.Name = "lbSave";
+            this.lbSave.Size = new System.Drawing.Size(100, 41);
+            this.lbSave.TabIndex = 51;
+            this.lbSave.Text = "Save";
+            this.lbSave.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbSave.UseVisualStyleBackColor = false;
+            this.lbSave.Click += new System.EventHandler(this.lbSave_Click);
             // 
             // btnClose
             // 
+            this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnClose.Font = new System.Drawing.Font("Palatino Linotype", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClose.Image = ((System.Drawing.Image)(resources.GetObject("btnClose.Image")));
             this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(848, 689);
+            this.btnClose.Location = new System.Drawing.Point(804, 679);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(100, 41);
             this.btnClose.TabIndex = 6;
@@ -382,21 +365,19 @@
             this.ctrShowDetails.Name = "ctrShowDetails";
             this.ctrShowDetails.Size = new System.Drawing.Size(1076, 342);
             this.ctrShowDetails.TabIndex = 54;
-            this.ctrShowDetails.Load += new System.EventHandler(this.ctrShowDetails_Load);
             // 
             // frmAdd_UpdateUser
             // 
+            this.AcceptButton = this.lbSave;
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1404, 755);
+            this.ClientSize = new System.Drawing.Size(1220, 732);
             this.Controls.Add(this.lbTiltle);
-            this.Controls.Add(this.pictureBox13);
             this.Controls.Add(this.tabContbtrol1);
             this.Controls.Add(this.lbSave);
             this.Controls.Add(this.btnClose);
             this.Name = "frmAdd_UpdateUser";
             this.Text = "Add New User";
-            this.TopMost = true;
             this.Load += new System.EventHandler(this.frmAdd_UdateUser_Load);
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             this.tbPersonInfo.ResumeLayout(false);
@@ -409,7 +390,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbGendor)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox13)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -417,7 +397,6 @@
 
         #endregion
         private System.Windows.Forms.Button btnClose;
-        private System.Windows.Forms.PictureBox pictureBox13;
         private System.Windows.Forms.Button lbSave;
         private System.Windows.Forms.ErrorProvider errorProvider1;
         private System.Windows.Forms.TabControl tabContbtrol1;
@@ -426,7 +405,6 @@
         private System.Windows.Forms.Button btnNext;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.MaskedTextBox mtbFiltertext;
-        private System.Windows.Forms.Button btnAddUser;
         private System.Windows.Forms.ComboBox cbFilter;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TabPage tpLoginInfo;
@@ -444,5 +422,6 @@
         private System.Windows.Forms.Label label4;
         public System.Windows.Forms.PictureBox pictureBox3;
         private System.Windows.Forms.CheckBox cbIsActive;
+        private System.Windows.Forms.Button btnAddUser;
     }
 }

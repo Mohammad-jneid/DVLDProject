@@ -35,21 +35,22 @@
             this.label1 = new System.Windows.Forms.Label();
             this.cbFilter = new System.Windows.Forms.ComboBox();
             this.mtbFiltertext = new System.Windows.Forms.MaskedTextBox();
-            this.tabControl1 = new System.Windows.Forms.TabControl();
+            this.tcApplicationInfo = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
-            this.button2 = new System.Windows.Forms.Button();
+            this.ctrShowDetails = new DLVDProject.ctrShowPersonDetails();
+            this.bnNext = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.mtbFiltertextDriving = new System.Windows.Forms.MaskedTextBox();
             this.button3 = new System.Windows.Forms.Button();
             this.cbfiltr1 = new System.Windows.Forms.ComboBox();
             this.label9 = new System.Windows.Forms.Label();
-            this.tabPage2 = new System.Windows.Forms.TabPage();
+            this.tbAppInfo = new System.Windows.Forms.TabPage();
             this.cbLicenseClass = new System.Windows.Forms.ComboBox();
             this.lbCreatedBy = new System.Windows.Forms.Label();
             this.lbApplicationFees = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.lbApplicationDate = new System.Windows.Forms.Label();
-            this.lbApplicationID = new System.Windows.Forms.Label();
+            this.lblLocalDrivingLicebseApplicationID = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
@@ -62,11 +63,10 @@
             this.pictureBox13 = new System.Windows.Forms.PictureBox();
             this.btnClose = new System.Windows.Forms.Button();
             this.btnAddUser = new System.Windows.Forms.Button();
-            this.ctrShowDetails = new DLVDProject.ctrShowPersonDetails();
-            this.tabControl1.SuspendLayout();
+            this.tcApplicationInfo.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.groupBox1.SuspendLayout();
-            this.tabPage2.SuspendLayout();
+            this.tbAppInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -89,6 +89,7 @@
             // lbSave
             // 
             this.lbSave.BackColor = System.Drawing.Color.Transparent;
+            this.lbSave.Enabled = false;
             this.lbSave.Font = new System.Drawing.Font("Palatino Linotype", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbSave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lbSave.Location = new System.Drawing.Point(1088, 661);
@@ -134,26 +135,26 @@
             this.mtbFiltertext.Size = new System.Drawing.Size(321, 38);
             this.mtbFiltertext.TabIndex = 56;
             // 
-            // tabControl1
+            // tcApplicationInfo
             // 
-            this.tabControl1.Appearance = System.Windows.Forms.TabAppearance.FlatButtons;
-            this.tabControl1.Controls.Add(this.tabPage1);
-            this.tabControl1.Controls.Add(this.tabPage2);
-            this.tabControl1.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tabControl1.ImeMode = System.Windows.Forms.ImeMode.Off;
-            this.tabControl1.ItemSize = new System.Drawing.Size(190, 30);
-            this.tabControl1.Location = new System.Drawing.Point(100, 56);
-            this.tabControl1.Name = "tabControl1";
-            this.tabControl1.Padding = new System.Drawing.Point(8, 5);
-            this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(1171, 599);
-            this.tabControl1.SizeMode = System.Windows.Forms.TabSizeMode.Fixed;
-            this.tabControl1.TabIndex = 60;
+            this.tcApplicationInfo.Appearance = System.Windows.Forms.TabAppearance.FlatButtons;
+            this.tcApplicationInfo.Controls.Add(this.tabPage1);
+            this.tcApplicationInfo.Controls.Add(this.tbAppInfo);
+            this.tcApplicationInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tcApplicationInfo.ImeMode = System.Windows.Forms.ImeMode.Off;
+            this.tcApplicationInfo.ItemSize = new System.Drawing.Size(190, 30);
+            this.tcApplicationInfo.Location = new System.Drawing.Point(100, 56);
+            this.tcApplicationInfo.Name = "tcApplicationInfo";
+            this.tcApplicationInfo.Padding = new System.Drawing.Point(8, 5);
+            this.tcApplicationInfo.SelectedIndex = 0;
+            this.tcApplicationInfo.Size = new System.Drawing.Size(1171, 599);
+            this.tcApplicationInfo.SizeMode = System.Windows.Forms.TabSizeMode.Fixed;
+            this.tcApplicationInfo.TabIndex = 60;
             // 
             // tabPage1
             // 
             this.tabPage1.Controls.Add(this.ctrShowDetails);
-            this.tabPage1.Controls.Add(this.button2);
+            this.tabPage1.Controls.Add(this.bnNext);
             this.tabPage1.Controls.Add(this.groupBox1);
             this.tabPage1.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tabPage1.Location = new System.Drawing.Point(4, 34);
@@ -163,20 +164,27 @@
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "Person Info";
             this.tabPage1.UseVisualStyleBackColor = true;
-            this.tabPage1.Click += new System.EventHandler(this.tabPage1_Click);
             // 
-            // button2
+            // ctrShowDetails
             // 
-            this.button2.BackColor = System.Drawing.Color.Transparent;
-            this.button2.Font = new System.Drawing.Font("Palatino Linotype", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button2.Location = new System.Drawing.Point(868, 505);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(67, 41);
-            this.button2.TabIndex = 53;
-            this.button2.Text = "Next";
-            this.button2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.button2.UseVisualStyleBackColor = false;
+            this.ctrShowDetails.Location = new System.Drawing.Point(55, 148);
+            this.ctrShowDetails.Name = "ctrShowDetails";
+            this.ctrShowDetails.Size = new System.Drawing.Size(1076, 342);
+            this.ctrShowDetails.TabIndex = 54;
+            // 
+            // bnNext
+            // 
+            this.bnNext.BackColor = System.Drawing.Color.Transparent;
+            this.bnNext.Font = new System.Drawing.Font("Palatino Linotype", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.bnNext.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.bnNext.Location = new System.Drawing.Point(868, 505);
+            this.bnNext.Name = "bnNext";
+            this.bnNext.Size = new System.Drawing.Size(67, 41);
+            this.bnNext.TabIndex = 53;
+            this.bnNext.Text = "Next";
+            this.bnNext.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.bnNext.UseVisualStyleBackColor = false;
+            this.bnNext.Click += new System.EventHandler(this.bnNext_Click);
             // 
             // groupBox1
             // 
@@ -194,13 +202,14 @@
             // 
             // mtbFiltertextDriving
             // 
-            this.mtbFiltertextDriving.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.mtbFiltertextDriving.Location = new System.Drawing.Point(321, 48);
+            this.mtbFiltertextDriving.Location = new System.Drawing.Point(335, 49);
             this.mtbFiltertextDriving.Name = "mtbFiltertextDriving";
-            this.mtbFiltertextDriving.Size = new System.Drawing.Size(321, 38);
-            this.mtbFiltertextDriving.TabIndex = 56;
+            this.mtbFiltertextDriving.Size = new System.Drawing.Size(232, 34);
+            this.mtbFiltertextDriving.TabIndex = 0;
             this.mtbFiltertextDriving.MaskInputRejected += new System.Windows.Forms.MaskInputRejectedEventHandler(this.mtbFiltertextDriving_MaskInputRejected);
+            this.mtbFiltertextDriving.Click += new System.EventHandler(this.mtbFiltertextDriving_TextChanged);
             this.mtbFiltertextDriving.TextChanged += new System.EventHandler(this.mtbFiltertextDriving_TextChanged);
+            this.mtbFiltertextDriving.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.mtbFiltertextDriving_KeyPress);
             // 
             // button3
             // 
@@ -212,6 +221,7 @@
             this.button3.Size = new System.Drawing.Size(58, 62);
             this.button3.TabIndex = 54;
             this.button3.UseVisualStyleBackColor = false;
+            this.button3.Click += new System.EventHandler(this.button3_Click);
             // 
             // cbfiltr1
             // 
@@ -219,14 +229,14 @@
             this.cbfiltr1.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbfiltr1.FormattingEnabled = true;
             this.cbfiltr1.Items.AddRange(new object[] {
-            "PersonID",
-            "NationalNo"});
+            "NationalNo",
+            "PersonID"});
             this.cbfiltr1.Location = new System.Drawing.Point(146, 48);
             this.cbfiltr1.Name = "cbfiltr1";
             this.cbfiltr1.Size = new System.Drawing.Size(169, 37);
+            this.cbfiltr1.Sorted = true;
             this.cbfiltr1.TabIndex = 1;
             this.cbfiltr1.Tag = "";
-            this.cbfiltr1.SelectedIndexChanged += new System.EventHandler(this.cbfiltr1_SelectedIndexChanged);
             // 
             // label9
             // 
@@ -237,51 +247,40 @@
             this.label9.TabIndex = 0;
             this.label9.Text = "Find by : ";
             // 
-            // tabPage2
+            // tbAppInfo
             // 
-            this.tabPage2.Controls.Add(this.cbLicenseClass);
-            this.tabPage2.Controls.Add(this.lbCreatedBy);
-            this.tabPage2.Controls.Add(this.lbApplicationFees);
-            this.tabPage2.Controls.Add(this.label8);
-            this.tabPage2.Controls.Add(this.lbApplicationDate);
-            this.tabPage2.Controls.Add(this.lbApplicationID);
-            this.tabPage2.Controls.Add(this.label5);
-            this.tabPage2.Controls.Add(this.label4);
-            this.tabPage2.Controls.Add(this.label3);
-            this.tabPage2.Controls.Add(this.label2);
-            this.tabPage2.Controls.Add(this.pictureBox3);
-            this.tabPage2.Controls.Add(this.pictureBox2);
-            this.tabPage2.Controls.Add(this.pictureBox1);
-            this.tabPage2.Controls.Add(this.pictureBox9);
-            this.tabPage2.Controls.Add(this.pbGendor);
-            this.tabPage2.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tabPage2.Location = new System.Drawing.Point(4, 34);
-            this.tabPage2.Name = "tabPage2";
-            this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(1163, 561);
-            this.tabPage2.TabIndex = 1;
-            this.tabPage2.Text = "Application Info";
-            this.tabPage2.UseVisualStyleBackColor = true;
-            this.tabPage2.Click += new System.EventHandler(this.tabPage2_Click);
+            this.tbAppInfo.Controls.Add(this.cbLicenseClass);
+            this.tbAppInfo.Controls.Add(this.lbCreatedBy);
+            this.tbAppInfo.Controls.Add(this.lbApplicationFees);
+            this.tbAppInfo.Controls.Add(this.label8);
+            this.tbAppInfo.Controls.Add(this.lbApplicationDate);
+            this.tbAppInfo.Controls.Add(this.lblLocalDrivingLicebseApplicationID);
+            this.tbAppInfo.Controls.Add(this.label5);
+            this.tbAppInfo.Controls.Add(this.label4);
+            this.tbAppInfo.Controls.Add(this.label3);
+            this.tbAppInfo.Controls.Add(this.label2);
+            this.tbAppInfo.Controls.Add(this.pictureBox3);
+            this.tbAppInfo.Controls.Add(this.pictureBox2);
+            this.tbAppInfo.Controls.Add(this.pictureBox1);
+            this.tbAppInfo.Controls.Add(this.pictureBox9);
+            this.tbAppInfo.Controls.Add(this.pbGendor);
+            this.tbAppInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbAppInfo.Location = new System.Drawing.Point(4, 34);
+            this.tbAppInfo.Name = "tbAppInfo";
+            this.tbAppInfo.Padding = new System.Windows.Forms.Padding(3);
+            this.tbAppInfo.Size = new System.Drawing.Size(1163, 561);
+            this.tbAppInfo.TabIndex = 1;
+            this.tbAppInfo.Text = "Application Info";
+            this.tbAppInfo.UseVisualStyleBackColor = true;
             // 
             // cbLicenseClass
             // 
             this.cbLicenseClass.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbLicenseClass.FormattingEnabled = true;
-            this.cbLicenseClass.Items.AddRange(new object[] {
-            "Class 1 - Small Motorcycle",
-            "Class 2 - Heavy Motorcycle License",
-            "Class 3 - Ordinary driving license",
-            "Class 4 - Commercial",
-            "Class 5 - Agricultural",
-            "Class 6 - Small and medium bus",
-            "Class 7- Truck and heavy vehicle"});
             this.cbLicenseClass.Location = new System.Drawing.Point(428, 174);
             this.cbLicenseClass.Name = "cbLicenseClass";
             this.cbLicenseClass.Size = new System.Drawing.Size(484, 37);
             this.cbLicenseClass.TabIndex = 117;
-            this.cbLicenseClass.SelectedIndexChanged += new System.EventHandler(this.cbLicenseClass_SelectedIndexChanged);
-            this.cbLicenseClass.TextChanged += new System.EventHandler(this.cbLicenseClass_TextChanged);
             // 
             // lbCreatedBy
             // 
@@ -300,7 +299,6 @@
             this.lbApplicationFees.Size = new System.Drawing.Size(53, 29);
             this.lbApplicationFees.TabIndex = 115;
             this.lbApplicationFees.Text = "N\\A";
-            this.lbApplicationFees.Click += new System.EventHandler(this.lbApplicationFees_Click);
             // 
             // label8
             // 
@@ -320,14 +318,14 @@
             this.lbApplicationDate.TabIndex = 112;
             this.lbApplicationDate.Text = "N\\A";
             // 
-            // lbApplicationID
+            // lblLocalDrivingLicebseApplicationID
             // 
-            this.lbApplicationID.AutoSize = true;
-            this.lbApplicationID.Location = new System.Drawing.Point(420, 67);
-            this.lbApplicationID.Name = "lbApplicationID";
-            this.lbApplicationID.Size = new System.Drawing.Size(49, 29);
-            this.lbApplicationID.TabIndex = 111;
-            this.lbApplicationID.Text = "???";
+            this.lblLocalDrivingLicebseApplicationID.AutoSize = true;
+            this.lblLocalDrivingLicebseApplicationID.Location = new System.Drawing.Point(420, 67);
+            this.lblLocalDrivingLicebseApplicationID.Name = "lblLocalDrivingLicebseApplicationID";
+            this.lblLocalDrivingLicebseApplicationID.Size = new System.Drawing.Size(49, 29);
+            this.lblLocalDrivingLicebseApplicationID.TabIndex = 111;
+            this.lblLocalDrivingLicebseApplicationID.Text = "???";
             // 
             // label5
             // 
@@ -451,19 +449,12 @@
             this.btnAddUser.TabIndex = 54;
             this.btnAddUser.UseVisualStyleBackColor = false;
             // 
-            // ctrShowDetails
-            // 
-            this.ctrShowDetails.Location = new System.Drawing.Point(55, 148);
-            this.ctrShowDetails.Name = "ctrShowDetails";
-            this.ctrShowDetails.Size = new System.Drawing.Size(1076, 342);
-            this.ctrShowDetails.TabIndex = 54;
-            // 
             // frmAdd_UpdateLocalDriving
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1327, 729);
-            this.Controls.Add(this.tabControl1);
+            this.Controls.Add(this.tcApplicationInfo);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.pictureBox13);
             this.Controls.Add(this.lbSave);
@@ -472,12 +463,12 @@
             this.Name = "frmAdd_UpdateLocalDriving";
             this.Text = "Add_UpdateLocalDriving";
             this.Load += new System.EventHandler(this.frmAdd_UpdateLocalDriving_Load);
-            this.tabControl1.ResumeLayout(false);
+            this.tcApplicationInfo.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
-            this.tabPage2.ResumeLayout(false);
-            this.tabPage2.PerformLayout();
+            this.tbAppInfo.ResumeLayout(false);
+            this.tbAppInfo.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
@@ -500,22 +491,22 @@
         private System.Windows.Forms.ComboBox cbFilter;
         private System.Windows.Forms.Button btnAddUser;
         private System.Windows.Forms.MaskedTextBox mtbFiltertext;
-        private System.Windows.Forms.TabControl tabControl1;
+        private System.Windows.Forms.TabControl tcApplicationInfo;
         private System.Windows.Forms.TabPage tabPage1;
         private ctrShowPersonDetails ctrShowDetails;
-        private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.Button bnNext;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.MaskedTextBox mtbFiltertextDriving;
         private System.Windows.Forms.Button button3;
         private System.Windows.Forms.ComboBox cbfiltr1;
         private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.TabPage tabPage2;
+        private System.Windows.Forms.TabPage tbAppInfo;
         private System.Windows.Forms.ComboBox cbLicenseClass;
         private System.Windows.Forms.Label lbCreatedBy;
         private System.Windows.Forms.Label lbApplicationFees;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label lbApplicationDate;
-        private System.Windows.Forms.Label lbApplicationID;
+        private System.Windows.Forms.Label lblLocalDrivingLicebseApplicationID;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;

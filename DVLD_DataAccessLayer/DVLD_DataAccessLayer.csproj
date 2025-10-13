@@ -44,7 +44,11 @@
     <Compile Include="clsApplicationsDate.cs" />
     <Compile Include="clsApplicationTypesData.cs" />
     <Compile Include="clsCountriesData.cs" />
+    <Compile Include="clsDetainedLicense.cs" />
+    <Compile Include="clsDrivingData.cs" />
+    <Compile Include="clsInternationalLicense.cs" />
     <Compile Include="clsLicenseClassesData.cs" />
+    <Compile Include="clsLicsnesData.cs" />
     <Compile Include="clsLocalDrivingLicenseApplicationsData.cs" />
     <Compile Include="clsLocalDrivingLicenseApplications_ViewData.cs" />
     <Compile Include="clsPersonData.cs" />

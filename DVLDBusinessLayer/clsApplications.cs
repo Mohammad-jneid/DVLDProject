@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Data;
+using DLVDProject;
 using DVLD_DataAccessLayer;
 
 namespace DVLDBusinessLayer
@@ -9,14 +10,23 @@ namespace DVLDBusinessLayer
         public enum enMode { Add, Update };
         public enMode Mode;
 
+        public enum enApplicationType
+        {
+            NewDrivingLicense = 1, RenewDrivingLicense = 2, ReplaceLostDrivingLicense = 3,
+            ReplaceDamagedDrivingLicense = 4, ReleaseDetainedDrivingLicsense = 5, NewInternationalLicense = 6, RetakeTest = 7
+        };
+
+        public enum enApplicationStatus { New = 1, Cancelled = 2, Completed = 3 };
         // Properties
         public int ApplicationID { get; set; }
         public int ApplicantPersonID { get; set; }
         public DateTime ApplicationDate { get; set; }
+            public clsApplicationTypes ApplicationTypeInfo;
         public int ApplicationTypeID { get; set; }
-        public int ApplicationStatus { get; set; }
+        public enApplicationStatus ApplicationStatus { get; set; }
         public DateTime LastStatusDate { get; set; }
         public int PaidFees { get; set; }
+
         public int CreatedByUserID { get; set; }
 
         // Default Constructor
@@ -26,8 +36,9 @@ namespace DVLDBusinessLayer
             ApplicantPersonID = -1;
             ApplicationDate = DateTime.Now;
             ApplicationTypeID = -1;
-            ApplicationStatus = -1;
+            //ApplicationStatus = -1;
             LastStatusDate = DateTime.Now;
+            this.ApplicationStatus = enApplicationStatus.New;
             PaidFees = 0;
             CreatedByUserID = -1;
             Mode = enMode.Add;
@@ -35,13 +46,14 @@ namespace DVLDBusinessLayer
 
         // Parameterized Constructor
         public clsApplications(int applicationID, int applicantPersonID, DateTime applicationDate,
-            int applicationTypeID, int applicationStatus, DateTime lastStatusDate,
+            int applicationTypeID, enApplicationStatus applicationStatus, DateTime lastStatusDate,
             int paidFees, int createdByUserID)
         {
             ApplicationID = applicationID;
             ApplicantPersonID = applicantPersonID;
             ApplicationDate = applicationDate;
             ApplicationTypeID = applicationTypeID;
+            this.ApplicationTypeInfo = clsApplicationTypes.Find(ApplicationTypeID);
             ApplicationStatus = applicationStatus;
             LastStatusDate = lastStatusDate;
             PaidFees = paidFees;
@@ -54,7 +66,7 @@ namespace DVLDBusinessLayer
         {
             ApplicationID = clsApplicationsData.AddNewApplication(
                 ApplicantPersonID, ApplicationDate, ApplicationTypeID,
-                ApplicationStatus, LastStatusDate, PaidFees, CreatedByUserID
+                (int)ApplicationStatus, LastStatusDate, PaidFees, CreatedByUserID
             );
 
             return ApplicationID != -1;
@@ -65,7 +77,7 @@ namespace DVLDBusinessLayer
         {
             return clsApplicationsData.UpdateApplication(
                 ApplicationID, ApplicantPersonID, ApplicationDate,
-                ApplicationTypeID, ApplicationStatus, LastStatusDate,
+                ApplicationTypeID, (int)ApplicationStatus, LastStatusDate,
                 PaidFees, CreatedByUserID
             );
         }
@@ -109,7 +121,7 @@ namespace DVLDBusinessLayer
                 ref applicationTypeID, ref applicationStatus, ref lastStatusDate, ref paidFees, ref createdByUserID))
             {
                 return new clsApplications(applicationID, applicantPersonID, applicationDate,
-                    applicationTypeID, applicationStatus, lastStatusDate, paidFees, createdByUserID);
+                    applicationTypeID,(enApplicationStatus) applicationStatus, lastStatusDate, paidFees, createdByUserID);
             }
 
             return null;
@@ -131,7 +143,7 @@ namespace DVLDBusinessLayer
                 ref lastStatusDate, ref paidFees, ref createdByUserID))
             {
                 return new clsApplications(applicationID, applicantPersonID, applicationDate,
-                    applicationTypeID, applicationStatus, lastStatusDate, paidFees, createdByUserID);
+                    applicationTypeID,(enApplicationStatus) applicationStatus, lastStatusDate, paidFees, createdByUserID);
             }
 
             return null;
@@ -171,6 +183,35 @@ namespace DVLDBusinessLayer
         public static int GetCount()
         {
             return clsApplicationsData.GetApplicationsCount();
+        }
+
+        public static bool DoesPersonHaveActiveApplication(int PersonID, int ApplicationTypeID)
+        {
+            return clsApplicationsData.DoesPersonHaveActiveApplication(PersonID, ApplicationTypeID);
+        }
+
+        public bool DoesPersonHaveActiveApplication(int ApplicationTypeID)
+        {
+            return DoesPersonHaveActiveApplication(this.ApplicantPersonID, ApplicationTypeID);
+        }
+
+        public static int GetActiveApplicationID(int PersonID, clsApplications.enApplicationType ApplicationTypeID)
+        {
+            return clsApplicationsData.GetActiveApplicationID(PersonID, (int)ApplicationTypeID);
+        }
+        public int GetActiveApplicationID()
+        {
+            return clsApplicationsData.GetActiveApplicationID(this.ApplicantPersonID, (int)ApplicationTypeID);
+        }
+
+        public static int GetActiveApplicationIDForLicenseClass(int PersonID, clsApplications.enApplicationType ApplicationTypeID, int LicenseClassID)
+        {
+            return clsApplicationsData.GetActiveApplicationIDForLicenseClass(PersonID, (int)ApplicationTypeID, LicenseClassID);
+        }
+
+        public int GetActiveApplicationID(clsApplications.enApplicationType ApplicationTypeID)
+        {
+            return GetActiveApplicationID(this.ApplicantPersonID, ApplicationTypeID);
         }
     }
 }

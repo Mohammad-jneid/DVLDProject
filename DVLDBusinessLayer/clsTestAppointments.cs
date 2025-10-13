@@ -16,6 +16,8 @@ namespace DVLDBusinessLayer
         public int TestAppointmentID { get; set; }
         public int TestTypeID { get; set; }
         public int LocalDrivingLicenseApplicationID { get; set; }
+        public int RetakeTestApplicationID { set; get; }
+        public clsApplications RetakeTestAppInfo { set; get; }
         public DateTime AppointmentDate { get; set; }
         public decimal PaidFees { get; set; }
         public int CreatedByUserID { get; set; }
@@ -30,29 +32,33 @@ namespace DVLDBusinessLayer
             AppointmentDate = DateTime.Now;
             PaidFees = 0;
             CreatedByUserID = -1;
+            RetakeTestApplicationID = -1;
             IsLocked = false;
             Mode = enMode.Add;
         }
 
         // Overloaded constructor
         public clsTestAppointments(int testAppointmentID, int testTypeID, int localDrivingLicenseApplicationID,
-                                   DateTime appointmentDate, decimal paidFees, int createdByUserID, bool isLocked)
+                                   DateTime appointmentDate, decimal paidFees, int createdByUserID, bool isLocked
+            ,int retakeTestApplicationID)
         {
             TestAppointmentID = testAppointmentID;
             TestTypeID = testTypeID;
             LocalDrivingLicenseApplicationID = localDrivingLicenseApplicationID;
             AppointmentDate = appointmentDate;
+            this.RetakeTestAppInfo = clsApplications.Find(RetakeTestApplicationID);
             PaidFees = paidFees;
+            RetakeTestApplicationID = retakeTestApplicationID;
             CreatedByUserID = createdByUserID;
             IsLocked = isLocked;
             Mode = enMode.Update;
         }
 
-        public static DataTable GetData(int id)
+        public static DataTable GetData(int id , int Type)
         {
-            return clsTestAppointmentsData.GetData(id);
+            return clsTestAppointmentsData.GetData(id , Type);
         }
-
+          
         public static DataTable GetData_View()
         {
             return clsTestAppointmentsData.GetData_View();
@@ -72,7 +78,7 @@ namespace DVLDBusinessLayer
         private bool _AddNewTestAppointment()
         {
             TestAppointmentID = clsTestAppointmentsData.AddNewTestAppointment(TestTypeID, LocalDrivingLicenseApplicationID,
-                AppointmentDate, PaidFees, CreatedByUserID, IsLocked);
+                AppointmentDate, PaidFees, CreatedByUserID, IsLocked,RetakeTestApplicationID);
 
             return TestAppointmentID != -1;
         }
@@ -80,7 +86,7 @@ namespace DVLDBusinessLayer
         private bool _UpdateTestAppointment()
         {
             return clsTestAppointmentsData.UpdateTestAppointment(TestAppointmentID, TestTypeID,
-                LocalDrivingLicenseApplicationID, AppointmentDate, PaidFees, CreatedByUserID, IsLocked);
+                LocalDrivingLicenseApplicationID, AppointmentDate, PaidFees, CreatedByUserID, IsLocked, RetakeTestApplicationID);
         }
 
         public static clsTestAppointments Find(int testAppointmentID)
@@ -91,33 +97,33 @@ namespace DVLDBusinessLayer
             decimal paidFees = 0;
             int createdByUserID = -1;
             bool isLocked = false;
+            int retakeTestApplicationID = -1;
 
             if (clsTestAppointmentsData.GetTestAppointmentByID(testAppointmentID, ref testTypeID,
                 ref localDrivingLicenseApplicationID, ref appointmentDate, ref paidFees,
-                ref createdByUserID, ref isLocked))
+                ref createdByUserID, ref isLocked, ref retakeTestApplicationID))
             {
                 return new clsTestAppointments(testAppointmentID, testTypeID, localDrivingLicenseApplicationID,
-                    appointmentDate, paidFees, createdByUserID, isLocked);
+                    appointmentDate, paidFees, createdByUserID, isLocked, retakeTestApplicationID);
             }
 
             return null;
         }
-        public static clsTestAppointments FindByLDLAppID(int localDrivingLicenseApplicationID)
+        public static clsTestAppointments FindByLDLAppID(int localDrivingLicenseApplicationID, int TestID)
         {
-            int testTypeID = -1;
-            //int localDrivingLicenseApplicationID = -1;
             DateTime appointmentDate = DateTime.Now;
             decimal paidFees = 0;
             int createdByUserID = -1;
             bool isLocked = false;
             int testAppointmentID = -1;
+            int retakeTestApplicationID = -1;
 
-            if (clsTestAppointmentsData.GetTestAppointmentByLDLAppID(ref testAppointmentID, ref testTypeID,
+            if (clsTestAppointmentsData.GetTestAppointmentByLDLAppID(ref testAppointmentID, TestID,
                  localDrivingLicenseApplicationID, ref appointmentDate, ref paidFees,
-                ref createdByUserID, ref isLocked))
+                ref createdByUserID, ref isLocked, ref retakeTestApplicationID))
             {
-                return new clsTestAppointments(testAppointmentID, testTypeID, localDrivingLicenseApplicationID,
-                    appointmentDate, paidFees, createdByUserID, isLocked);
+                return new clsTestAppointments(testAppointmentID, TestID, localDrivingLicenseApplicationID,
+                    appointmentDate, paidFees, createdByUserID, isLocked, retakeTestApplicationID);
             }
 
             return null;

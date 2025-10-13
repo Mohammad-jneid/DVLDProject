@@ -1,20 +1,21 @@
-﻿using DVLDBusinessLayer;
+﻿using DLVDProject.Properties;
+using DVLDBusinessLayer;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
+using System.IO.Pipes;
 using System.Linq;
+using System.Net.Http.Headers;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Data.SqlClient;
-using System.IO.Pipes;
-using System.IO;
-using System.Net.Http.Headers;
 using System.Windows.Forms.VisualStyles;
-using System.Drawing.Imaging;
 
 namespace DLVDProject
 {
@@ -71,101 +72,141 @@ namespace DLVDProject
 
         private void lbSetImage_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            string sourceFile = "";
-            if (pictureBox1.ImageLocation == null) // Here mean that there is no image and will add photo.
+            if (pictureBox1.ImageLocation == null)
             {
-                if (_WantToDelete && IsThereSavedImage)//Was removed before
-                {
-                    _IsTheImageWithoutSave = true;
-                }
+
+
                 openFileDialog1.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.gif;*.bmp";
                 openFileDialog1.FilterIndex = 1;
                 openFileDialog1.RestoreDirectory = true;
 
                 if (openFileDialog1.ShowDialog() == DialogResult.OK)
                 {
-                    sourceFile = openFileDialog1.FileName;
-                    _WantToDelete = false;
-                    _IsThePhotoExist = true;
-
-                    string destinationFolder = Path.Combine(Application.StartupPath, "Resources");
-                    Directory.CreateDirectory(destinationFolder);
-
-                    string fileName = Guid.NewGuid().ToString() + Path.GetExtension(sourceFile);
-                    string destinationPath = Path.Combine(destinationFolder, fileName);
-
-                    try
-                    {
-                        _SourceFile = sourceFile;
-                        _DestinationPath = destinationPath;
-                        //File.Copy(sourceFile, destinationPath, true);
-                        using (FileStream fs = new FileStream(sourceFile, FileMode.Open, FileAccess.Read))
-                        {
-                            pictureBox1.Image = Image.FromStream(fs);
-                        }
-                        pictureBox1.ImageLocation = sourceFile;
-
-                        _ImagePath = _DestinationPath;
-                        //_Person.ImagePath = ctrAdd_UpdatePerson._DestinationPath;
-
-                        pictureBox1.Visible = true;
-                         lbSetImage.Text = "Remove Photo";
-                    }
-                    catch (IOException ioex)
-                    {
-                        MessageBox.Show("Failed to copy image: " + ioex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
+                    // Process the selected file
+                    string selectedFilePath = openFileDialog1.FileName;
+                    pictureBox1.Load(selectedFilePath);
+                    pictureBox1.Visible = true;
+                    lbSetImage.Text = "Remove Photo";    // ...
                 }
             }
+
             else
             {
 
-                try
-                {
-                    // ✅ Dispose image to release file lock
-                    //_SourceFile = "";
-                    //_DestinationPath = "";
-                    if (pictureBox1.Image != null)
-                    {
-                        pictureBox1.Image.Dispose();
-                        pictureBox1.Image = null;
-                        //_ImagePath = pictureBox1.ImageLocation; 
-                    }
-                    _WantToDelete = true;
-                    _IsThePhotoExist = false;
-                    //_OldImagePath = _ImagePath = pictureBox1.ImageLocation;
-                 /*   if(_DestinationPath!= "" )
-                    {*/
-                        if (IsTheFirstTime && !_IsTheImageWithoutSave)
-                        {
-                        _OldImagePath = pictureBox1.ImageLocation;
-                       //_ImagePath = _DestinationPath;
-                        IsTheFirstTime = false;
+                //if (pictureBox1.ImageLocation == null)
 
-                        }
+                pictureBox1.ImageLocation = null;
 
-                    if (_DestinationPath != "")
-                    {
 
-                         _ImagePath = _DestinationPath;
-                    }
 
-                         _ImagePath = pictureBox1.ImageLocation;
+                if (rbMale.Checked)
+                    pictureBox1.Image = Resources.user__1_;
+                else
+                    pictureBox1.Image = Resources.user_female;
 
-                    _DestinationPath = "";
-                    //                        _ImagePath =p;
-                    pictureBox1.ImageLocation = null;
-                    lbSetImage.Text = "Upload Photo";
+                lbSetImage.Text = "Upload Photo";
+                pictureBox1.Visible = false;
 
-                    // ✅ Delete the copied file from folder
 
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Could not delete image: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
             }
-        }
+            }
+
+
+            //string sourceFile = "";
+            //if (pictureBox1.ImageLocation == null) // Here mean that there is no image and will add photo.
+            //{
+            //    if (_WantToDelete && IsThereSavedImage)//Was removed before
+            //    {
+            //        _IsTheImageWithoutSave = true;
+            //    }
+            //    openFileDialog1.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.gif;*.bmp";
+            //    openFileDialog1.FilterIndex = 1;
+            //    openFileDialog1.RestoreDirectory = true;
+
+            //    if (openFileDialog1.ShowDialog() == DialogResult.OK)
+            //    {
+            //        sourceFile = openFileDialog1.FileName;
+            //        _WantToDelete = false;
+            //        _IsThePhotoExist = true;
+
+            //        string destinationFolder = Path.Combine(Application.StartupPath, "Resources");
+            //        Directory.CreateDirectory(destinationFolder);
+
+            //        string fileName = Guid.NewGuid().ToString() + Path.GetExtension(sourceFile);
+            //        string destinationPath = Path.Combine(destinationFolder, fileName);
+
+            //        try
+            //        {
+            //            _SourceFile = sourceFile;
+            //            _DestinationPath = destinationPath;
+            //            //File.Copy(sourceFile, destinationPath, true);
+            //            using (FileStream fs = new FileStream(sourceFile, FileMode.Open, FileAccess.Read))
+            //            {
+            //                pictureBox1.Image = Image.FromStream(fs);
+            //            }
+            //            pictureBox1.ImageLocation = sourceFile;
+
+            //            _ImagePath = _DestinationPath;
+            //            //_Person.ImagePath = ctrAdd_UpdatePerson._DestinationPath;
+
+            //            pictureBox1.Visible = true;
+            //             lbSetImage.Text = "Remove Photo";
+            //        }
+            //        catch (IOException ioex)
+            //        {
+            //            MessageBox.Show("Failed to copy image: " + ioex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //        }
+            //    }
+            //}
+            //else
+            //{
+
+            //    try
+            //    {
+            //        // ✅ Dispose image to release file lock
+            //        //_SourceFile = "";
+            //        //_DestinationPath = "";
+            //        if (pictureBox1.Image != null)
+            //        {
+            //            pictureBox1.Image.Dispose();
+            //            pictureBox1.Image = null;
+            //            //_ImagePath = pictureBox1.ImageLocation; 
+            //        }
+            //        _WantToDelete = true;
+            //        _IsThePhotoExist = false;
+            //        //_OldImagePath = _ImagePath = pictureBox1.ImageLocation;
+            //     /*   if(_DestinationPath!= "" )
+            //        {*/
+            //            if (IsTheFirstTime && !_IsTheImageWithoutSave)
+            //            {
+            //            _OldImagePath = pictureBox1.ImageLocation;
+            //           //_ImagePath = _DestinationPath;
+            //            IsTheFirstTime = false;
+
+            //            }
+
+            //        if (_DestinationPath != "")
+            //        {
+
+            //             _ImagePath = _DestinationPath;
+            //        }
+
+            //             _ImagePath = pictureBox1.ImageLocation;
+
+            //        _DestinationPath = "";
+            //        //                        _ImagePath =p;
+            //        pictureBox1.ImageLocation = null;
+            //        lbSetImage.Text = "Upload Photo";
+
+            //        // ✅ Delete the copied file from folder
+
+            //    }
+            //    catch (Exception ex)
+            //    {
+            //        MessageBox.Show("Could not delete image: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //    }
+            //}
+        
 
 
 
@@ -225,10 +266,6 @@ namespace DLVDProject
 
         }
 
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
 
         private void lblTitle_Click(object sender, EventArgs e)
         {

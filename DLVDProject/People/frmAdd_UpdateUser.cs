@@ -22,6 +22,46 @@ namespace DLVDProject
         clsUsers _User = new clsUsers();
         clsPerson _Person;
 
+        public event Action<int> OnPersonSelected;
+
+        protected virtual void PersonSelected(int PersonID)
+        {
+            Action<int> handler = OnPersonSelected;
+            if (handler != null)
+            {
+                handler(PersonID); // Raise the event with the parameter
+            }
+        }
+
+
+        private bool _ShowAddPerson = true;
+        public bool ShowAddPerson
+        {
+            get
+            {
+                return _ShowAddPerson;
+            }
+            set
+            {
+                _ShowAddPerson = value;
+                btnAddUser.Visible = _ShowAddPerson;
+            }
+        }
+
+        private bool _FilterEnabled = true;
+        public bool FilterEnabled
+        {
+            get
+            {
+                return _FilterEnabled;
+            }
+            set
+            {
+                _FilterEnabled = value;
+                cbFilter.Enabled = _FilterEnabled;
+            }
+        }
+
         int _UserID = 0;
         public frmAdd_UpdateUser(int UserID)
         
@@ -49,7 +89,7 @@ namespace DLVDProject
             ctrShowDetails.lbNationalNo.Text = _Person.NationalNo;
             ctrShowDetails.lbAddress.Text = _Person.Address;
             ctrShowDetails.lbCountry.Text = clsCountries.Find(_Person.NationalityCountryID).CountryName;
-            ctrShowDetails.lbGendor.Text = _Person.Gendor;
+            ctrShowDetails.lbGendor.Text = _Person.Gendor.ToString();
 
             if (ctrShowDetails.lbGendor.Text == "Male")
                 ctrShowDetails.pbGendor.Image = Properties.Resources.patient_boy;
@@ -60,7 +100,7 @@ namespace DLVDProject
             ctrShowDetails.lbPhone.Text = _Person.Phone.ToString();
             ctrShowDetails.lbDateOfBirth.Text = _Person.DateOfBirth.ToString();
 
-            if (_Person.ImagePath != "")
+            if (_Person.ImagePath != "" && _Person.ImagePath != null)
             {
                 ctrShowDetails.pictureBox1.Load(_Person.ImagePath);
             }
@@ -78,10 +118,9 @@ namespace DLVDProject
             lbUserID.Text = _User.UserID.ToString();
             cbIsActive.Checked = _User.IsActive;
         }
-
         private void frmAdd_UdateUser_Load(object sender, EventArgs e)
         {
-          //  mtbUserName.Text = DateTime.Now.ToString();
+            //  mtbUserName.Text = DateTime.Now.ToString();
             if (Mode == enMode.Add)
             {
                 lbTiltle.Text = "Add New User";
@@ -99,11 +138,14 @@ namespace DLVDProject
             lbTiltle.Text = "Update User";
             mtbFiltertext.ReadOnly = true;
             btnAddUser.Enabled = false;
+            cbFilter.Enabled = false;
+            cbFilter.Text = "None";
+
+            mtbPassword.Enabled = false;
+            mtbConfermPassword.Enabled  = false;
             AssignmentDataToForm();
 
         }
-
-
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
             mtbFiltertext.ReadOnly = string.IsNullOrWhiteSpace(cbFilter.Text);
@@ -152,42 +194,6 @@ namespace DLVDProject
             }
             tabContbtrol1.SelectedIndex = 1;
         }
-
-        void AssignValues()
-        {
-            if (_Person == null)
-            {
-Clear(); return;
-
-            }
-            //                Clear();
-
-            ctrShowDetails.lbPersonID.Text = _Person.PersonID.ToString();
-            ctrShowDetails.lbName.Text = _Person.FirstName + " " + _Person.SecondName + " " + _Person.ThirdName + " " + _Person.LastName;
-            ctrShowDetails.lbEmail.Text = _Person.Email;
-            ctrShowDetails.lbNationalNo.Text = _Person.NationalNo;
-            ctrShowDetails.lbAddress.Text = _Person.Address;
-            ctrShowDetails.lbCountry.Text = clsCountries.Find(_Person.NationalityCountryID).CountryName;
-            ctrShowDetails.lbGendor.Text = _Person.Gendor;
-            if (ctrShowDetails.lbGendor.Text == "Male")
-                ctrShowDetails.pbGendor.Image = Properties.Resources.patient_boy;
-            else if (ctrShowDetails.lbGendor.Text == "Female")
-                ctrShowDetails.pbGendor.Image = Properties.Resources.user_female;
-
-            ctrShowDetails.lbNationalNo.Text = _Person.NationalNo;
-            ctrShowDetails.lbPhone.Text = _Person.Phone.ToString();
-            ctrShowDetails.lbDateOfBirth.Text = _Person.DateOfBirth.ToString();
-            if (_Person.ImagePath != "") { ctrShowDetails.pictureBox1.Load(_Person.ImagePath); }
-            else
-            {
-                if (ctrShowDetails.lbGendor.Text == "Male")
-                    ctrShowDetails.pictureBox1.Image = Properties.Resources.patient_boy;
-                else if (ctrShowDetails.lbGendor.Text == "Female")
-                    ctrShowDetails.pictureBox1.Image = Properties.Resources.person_girl;
-
-            }
-
-        }
         void Clear()
         {
             _Person = null;
@@ -215,19 +221,33 @@ Clear(); return;
             if (cbFilter.Text == "PersonID")
             {
                 _Person = clsPerson.Find(Convert.ToInt32(mtbFiltertext.Text));
-                AssignValues();
+                ctrShowDetails.LoadData(Convert.ToInt32(mtbFiltertext.Text),true);
+                //AssignValues();
             }
             else 
             {
-                _Person = clsPerson.Find(mtbFiltertext.Text.ToString());
-                AssignValues();
+                _Person = clsPerson.Find(mtbFiltertext.Text);
+                ctrShowDetails.LoadData(mtbFiltertext.Text,true);
+
+                //AssignValues();
             }
         }
         private void btnAddUser_Click(object sender, EventArgs e)
         {
+            frmAdd_UpdatePerson frm = new frmAdd_UpdatePerson(-1);
+            frm.DataBack += DataBackEvent;
+            frm.ShowDialog(this);
 
-            frmAdd_UpdatePerson frmAddPerson = new frmAdd_UpdatePerson(-1);
-            frmAddPerson.ShowDialog(this);
+        }  
+        private void DataBackEvent(object sender, int PersonID)
+        {
+            // Handle the data received
+
+            cbFilter.SelectedIndex = 0;
+            mtbFiltertext.Text = PersonID.ToString();
+            _Person = clsPerson.Find(PersonID);
+            //AssignValues();
+            ctrShowDetails.LoadData(PersonID);
         }
         private void mtbFiltertext_KeyPress(object sender, KeyPressEventArgs e)
         {
@@ -245,12 +265,19 @@ Clear(); return;
                 return true;
             }
             return false;
-        }
-
-      
-      bool DataNotCompletedYet()
+        }   
+        bool DataNotCompletedYet()
         {
-            if(_Person == null)
+            if (lbUserID.Text == _UserID.ToString() && clsUsers.IsUserExistByUserName(mtbUserName.Text.Trim()) && Mode == enMode.Add)
+            {
+                errorProvider1.SetError(mtbUserName, "This User Has already saved");
+            }
+            if ( clsUsers.IsUserExistByUserName(mtbUserName.Text.Trim()) && Mode == enMode.Add  ||
+                ( clsUsers.IsUserExistByUserName(mtbUserName.Text.Trim())&& _User.UserName != mtbUserName.Text && Mode == enMode.Update) )
+            {
+                errorProvider1.SetError(mtbUserName, "username is used ");
+            }
+            if (ctrShowDetails.lbPersonID.Text == "")
             {
                 MessageBox.Show("Please Select a Person .", "Missing Data", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return true;
@@ -273,10 +300,8 @@ Clear(); return;
                 _User.IsActive = false;
             _User.Person = _Person;
 
-
         }
-     
-            private bool HasValidationErrors(Control parent)
+        private bool HasValidationErrors(Control parent)
         {
             foreach (Control c in parent.Controls)
             {
@@ -308,20 +333,25 @@ Clear(); return;
             AssignmentDataToObject();
             if (_User.Save())
             {
+                _UserID = _User.UserID;
+
                 MessageBox.Show("Data saved successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 //lblTitle.Text = "Update New Person";
                 Mode = enMode.Update;
-                ctrShowDetails.lbPersonID.Text = _Person.PersonID.ToString();
+                lbUserID.Text = _UserID.ToString();
+
+                lbTiltle.Text = "Update User";
+                mtbFiltertext.ReadOnly = true;
+                btnAddUser.Enabled = false;
+                cbFilter.Enabled = false;
+                cbFilter.Text = "None";
+                mtbPassword.Enabled = false;
+                mtbConfermPassword.Enabled = false;
             }
             else
                 MessageBox.Show($"An error occurred:", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
         }
-        private void maskedTextBox4_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
-        {
-      
-        }
-
         private void mtbConfermPassword_TextChanged(object sender, EventArgs e)
         {
             if (mtbPassword.Text != mtbConfermPassword.Text)
@@ -333,11 +363,6 @@ Clear(); return;
             {
                 errorProvider1.SetError(mtbConfermPassword, ""); // Clear the error
             }
-        }
-
-        private void mtbPassword_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
-        {
-          
         }
         private void mtbConfermPassword_Validating(object sender, CancelEventArgs e)
         {
@@ -351,8 +376,6 @@ Clear(); return;
                 errorProvider1.SetError(mtbConfermPassword, ""); // Clear the error
             }
         }
-
-
         private void mtbPassword_Validating(object sender, CancelEventArgs e)
         {
             if (mtbPassword.Text != mtbConfermPassword.Text )
@@ -370,27 +393,10 @@ Clear(); return;
             // Cancel tab switching by the user
             e.Cancel = true;
         }
-
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
         }
-
-        private void ctrShowDetails_Load(object sender, EventArgs e)
-        {
-
-        }
-
-        private void mtbNewPassword_Validating(object sender, CancelEventArgs e)
-        {
-
-        }
-
-        private void tpLoginInfo_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void mtbConfermPassword_Validating_1(object sender, CancelEventArgs e)
         {
             if (mtbPassword.Text != mtbConfermPassword.Text)
@@ -404,24 +410,43 @@ Clear(); return;
             }
         }
 
-        private void lbTiltle_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void groupBox2_Enter(object sender, EventArgs e)
-        {
-
-        }
-
-        private void tbPersonInfo_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void mtbFiltertext_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
-        {
-
-        }
     }
 }
+
+
+/*        void AssignValues()
+        {
+            if (_Person == null)
+            {
+                Clear(); return;
+
+            }
+            //                Clear();
+
+            ctrShowDetails.lbPersonID.Text = _Person.PersonID.ToString();
+            ctrShowDetails.lbName.Text = _Person.FirstName + " " + _Person.SecondName + " " + _Person.ThirdName + " " + _Person.LastName;
+            ctrShowDetails.lbEmail.Text = _Person.Email;
+            ctrShowDetails.lbNationalNo.Text = _Person.NationalNo;
+            ctrShowDetails.lbAddress.Text = _Person.Address;
+            ctrShowDetails.lbCountry.Text = clsCountries.Find(_Person.NationalityCountryID).CountryName;
+            ctrShowDetails.lbGendor.Text = _Person.Gendor.ToString();
+            if (ctrShowDetails.lbGendor.Text == "Male")
+                ctrShowDetails.pbGendor.Image = Properties.Resources.patient_boy;
+            else if (ctrShowDetails.lbGendor.Text == "Female")
+                ctrShowDetails.pbGendor.Image = Properties.Resources.user_female;
+
+            ctrShowDetails.lbNationalNo.Text = _Person.NationalNo;
+            ctrShowDetails.lbPhone.Text = _Person.Phone.ToString();
+            ctrShowDetails.lbDateOfBirth.Text = _Person.DateOfBirth.ToString();
+            if (_Person.ImagePath != "" && _Person.ImagePath != null) { ctrShowDetails.pictureBox1.Load(_Person.ImagePath); }
+            else
+            {
+                if (ctrShowDetails.lbGendor.Text == "Male")
+                    ctrShowDetails.pictureBox1.Image = Properties.Resources.patient_boy;
+                else if (ctrShowDetails.lbGendor.Text == "Female")
+                    ctrShowDetails.pictureBox1.Image = Properties.Resources.person_girl;
+
+            }
+
+        }
+*/ 

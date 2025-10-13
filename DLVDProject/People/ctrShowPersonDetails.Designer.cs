@@ -134,6 +134,7 @@
             this.lbPersonID.Size = new System.Drawing.Size(46, 25);
             this.lbPersonID.TabIndex = 89;
             this.lbPersonID.Text = "N/A";
+            this.lbPersonID.Click += new System.EventHandler(this.lbPersonID_Click);
             // 
             // lbP
             // 

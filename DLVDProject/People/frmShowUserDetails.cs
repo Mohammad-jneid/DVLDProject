@@ -27,7 +27,7 @@ namespace DLVDProject
             ctrShowPersonDetails.lbNationalNo.Text = users.Person.NationalNo;
             ctrShowPersonDetails.lbAddress.Text = users.Person.Address;
             ctrShowPersonDetails.lbCountry.Text = clsCountries.Find(users.Person.NationalityCountryID).CountryName;
-            ctrShowPersonDetails.lbGendor.Text = users.Person.Gendor;
+            ctrShowPersonDetails.lbGendor.Text = users.Person.Gendor.ToString();
 
             if (ctrShowPersonDetails.lbGendor.Text == "Male")
                 ctrShowPersonDetails.pbGendor.Image = Properties.Resources.patient_boy;
@@ -38,7 +38,7 @@ namespace DLVDProject
             ctrShowPersonDetails.lbPhone.Text = users.Person.Phone.ToString();
             ctrShowPersonDetails.lbDateOfBirth.Text = users.Person.DateOfBirth.ToString();
 
-            if (users.Person.ImagePath != "")
+            if (users.Person.ImagePath != "" && users.Person.ImagePath != null)
             {
                 ctrShowPersonDetails.pictureBox1.Load(users.Person.ImagePath);
             }
@@ -50,21 +50,24 @@ namespace DLVDProject
                     ctrShowPersonDetails.pictureBox1.Image = Properties.Resources.person_girl;
             }
 
-            lbUserID.Text = users.UserID.ToString();
-            lbUserName.Text = users.UserName;
-
-            if (users.IsActive)
-                lbIsActive.Text = "Yes";
-            else
-                lbIsActive.Text = "No";
+          
 
         }
         private void frmShowUserDetails_Load(object sender, EventArgs e)
         {
             clsUsers users = clsUsers.Find(_UserID);
+
             if (users != null)
             {
-                AssignValues(users);
+                //AssignValues(users);
+                ctrShowPersonDetails.LoadData(users.Person.PersonID);
+                lbUserID.Text = users.UserID.ToString();
+                lbUserName.Text = users.UserName;
+
+                if (users.IsActive)
+                    lbIsActive.Text = "Yes";
+                else
+                    lbIsActive.Text = "No";
             }
             
             
@@ -83,6 +86,11 @@ namespace DLVDProject
         private void ctrShowPersonDetails_Load_1(object sender, EventArgs e)
         {
 
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

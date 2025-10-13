@@ -47,7 +47,31 @@ namespace DLVDProject
             finally { connection.Close(); }
             return UserId;
         }
-
+        public static int GetCount()
+        {
+            int Count = 0;
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionstring);
+            string query = "SELECT COUNT(UserID) FROM Users";
+            SqlCommand command = new SqlCommand(query, connection);
+            try
+            {
+                connection.Open();
+                SqlDataReader Reader = command.ExecuteReader();
+                if (Reader.Read())
+                {
+                    Count = (int)Reader[0];
+                }
+                Reader.Close();
+            }
+            catch (Exception)
+            {
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return Count;
+        }
         public static bool DeleteUser(int UserID)
         {
             int RowsAffected = 0;
@@ -229,6 +253,36 @@ namespace DLVDProject
             }
             return IsFound;
         }
+
+        public static bool IsUserExistByUserName(string UserName)
+        {
+            bool IsFound = false;
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionstring);
+            string query = "SELECT x = 1 FROM Users WHERE UserName = @UserName;";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("UserName", UserName);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+                IsFound = reader.HasRows;
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error " + ex.ToString());
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return IsFound;
+        }
+
+
 
     }
 }

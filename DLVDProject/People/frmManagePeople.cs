@@ -24,11 +24,7 @@ namespace DLVDProject
         {
             this.Close();
         }
-
-        private void DGVPeopleList_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
+ 
         private void _RefreshContactsList()
         {
             //DGVPeopleList.DataSource = clsPerson.GetData();
@@ -49,21 +45,11 @@ namespace DLVDProject
             frmaddupdatePerson.ShowDialog();
             _RefreshContactsList();
         }
-
-        private void Lbrecord_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pictureBox_Click(object sender, EventArgs e)
-        {
-
-        }
-
+ 
         private void editToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmAdd_UpdatePerson add_UpdatePerson = new frmAdd_UpdatePerson((int)DGVPeopleList.CurrentRow.Cells[0].Value);
-            add_UpdatePerson.ShowDialog();
+            add_UpdatePerson.Show();
             _RefreshContactsList();
 
         }
@@ -88,21 +74,12 @@ namespace DLVDProject
             }
             _RefreshContactsList();
         }
-
-        private void groupBox1_Enter(object sender, EventArgs e)
-        {
-
-        }
-
+ 
         private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmShowPersonDetails frmShowDetails = new frmShowPersonDetails(Convert.ToInt32(DGVPeopleList.CurrentRow.Cells[0].Value));
             frmShowDetails.ShowDialog();
         }
-
-
-
-
         private void cbFilter_SelectedIndexChanged(object sender, EventArgs e)
         {
             // Enable or disable the search box based on filter selection
@@ -111,13 +88,7 @@ namespace DLVDProject
         }
 
         private void mtbSearch_TextChanged(object sender, EventArgs e)
-        {
-
-           
-            {
-
-            }
-        
+        { 
             if (DGVPeopleList?.DataSource is DataTable dt && !string.IsNullOrWhiteSpace(cbFilter?.Text))
             {
 
@@ -153,12 +124,6 @@ namespace DLVDProject
                 }
             }
         }
-
-        private void mtbSearch_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
-        {
-          
-        }
-
         private void mtbSearch_KeyPress(object sender, KeyPressEventArgs e)
         {
             if (cbFilter.Text == "PersonID" || cbFilter.Text == "NationalityCountryID" || cbFilter.Text == "Phone")
@@ -169,6 +134,16 @@ namespace DLVDProject
                     e.Handled = true; // Block the key press
                 }
             }
+        }
+
+        private void DGVPeopleList_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
         }
     }
 }

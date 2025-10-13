@@ -1,11 +1,12 @@
-﻿using System;
+﻿using DLVDProject;
+using DVLD_DataAccessLayer;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Net.Mail;
 using System.Text;
 using System.Threading.Tasks;
-using DVLD_DataAccessLayer;
 
 namespace DVLDBusinessLayer
 {
@@ -19,6 +20,7 @@ namespace DVLDBusinessLayer
         public int TestID { get; set; }
         public int TestAppointmentID { get; set; }
         public bool TestResult { get; set; }
+        clsTestAppointments TestAppointentsInfo { get; set; }
         public string Notes { get; set; }
         public int CreatedByUserID { get; set; }
 
@@ -29,6 +31,7 @@ namespace DVLDBusinessLayer
             this.TestAppointmentID = -1;
             this.TestResult = false;
             this.Notes = string.Empty;
+            TestAppointentsInfo = new clsTestAppointments();
             this.CreatedByUserID = -1;
             Mode = enMode.Add;
         }
@@ -39,6 +42,7 @@ namespace DVLDBusinessLayer
             this.TestAppointmentID = testAppointmentID;
             this.TestResult = testResult;
             this.Notes = notes;
+            TestAppointentsInfo = clsTestAppointments.Find(testAppointmentID);
             this.CreatedByUserID = createdByUserID;
             this.Mode = enMode.Update;
         }
@@ -101,6 +105,36 @@ namespace DVLDBusinessLayer
             return clsTestData.DeleteTest(TestID);
         }
 
+        public static byte GetPassedTestCount(int LocalDrivingLicenseApplicationID)
+        {
+            return clsTestData.GetPassedTestCount(LocalDrivingLicenseApplicationID);
+        }
+
+        public static clsTest FindLastTestPerPersonAndLicenseClass
+            (int PersonID, int LicenseClassID, clsTestTypes.enTestType TestTypeID)
+        {
+            int TestID = -1;
+            int TestAppointmentID = -1;
+            bool TestResult = false; string Notes = ""; int CreatedByUserID = -1;
+
+            if (clsTestData.GetLastTestByPersonAndTestTypeAndLicenseClass
+                (PersonID, LicenseClassID, (int)TestTypeID, ref TestID,
+            ref TestAppointmentID, ref TestResult,
+            ref Notes, ref CreatedByUserID))
+
+                return new clsTest(TestID,
+                        TestAppointmentID, TestResult,
+                        Notes, CreatedByUserID);
+            else
+                return null;
+
+        }
+
+        public static bool PassedAllTests(int LocalDrivingLicenseApplicationID)
+        {
+            //if total passed test less than 3 it will return false otherwise will return true
+            return GetPassedTestCount(LocalDrivingLicenseApplicationID) == 3;
+        }
         virtual public bool Save()
         {
             if (true) // Optionally add validation

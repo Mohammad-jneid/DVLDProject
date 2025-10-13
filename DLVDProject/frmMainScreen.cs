@@ -1,4 +1,9 @@
-﻿using System;
+﻿using DVLD.Applications;
+using DVLD.Applications.Detain_License;
+using DVLD.Applications.ReplaceLostOrDamagedLicense;
+using DVLD.Applications.Rlease_Detained_License;
+using DVLD.Licenses;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -54,13 +59,13 @@ namespace DLVDProject
 
         private void changePasswordToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmChangePassword frmChangePassword = new frmChangePassword(clsUsers.LoggedInUserID);
+            frmChangePassword frmChangePassword = new frmChangePassword(clsGlobalClass.users.UserID);
             frmChangePassword.ShowDialog(); 
         }
 
         private void changeUserInfoToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmShowUserDetails frm = new frmShowUserDetails(clsUsers.LoggedInUserID);
+            frmShowUserDetails frm = new frmShowUserDetails(clsGlobalClass.users.UserID);
             frm.ShowDialog();
 
 
@@ -93,6 +98,43 @@ namespace DLVDProject
         {
             frmLocalDrivingLesencesApp frmListTestTypes = new frmLocalDrivingLesencesApp();  
             frmListTestTypes.ShowDialog();  
+        }
+
+        private void renewDrivingLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmRenewLocalDrivingLicenseApplication frm = new frmRenewLocalDrivingLicenseApplication();
+            frm.ShowDialog()
+                ;
+            Refresh();
+        }
+
+        private void ReplacementLostOrDamagedDrivingLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmReplaceLostOrDamagedLicenseApplication frm = new frmReplaceLostOrDamagedLicenseApplication();
+            frm.ShowDialog();
+        }
+
+        private void retakeTestToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void detainLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmDetainLicenseApplication frm = new frmDetainLicenseApplication();
+            frm.ShowDialog();
+        }
+
+        private void releaseDetainedLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmRenewLocalDrivingLicenseApplication frm = new frmRenewLocalDrivingLicenseApplication();
+            frm.ShowDialog();
+        }
+
+        private void ManageDetainedLicensestoolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            frmListDetainedLicenses frm = new frmListDetainedLicenses();
+            frm.ShowDialog();
         }
     }
 }

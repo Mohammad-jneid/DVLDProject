@@ -29,26 +29,31 @@ namespace DLVDProject
             ctrShowPersonDetails.lbNationalNo.Text = _User.Person.NationalNo;
             ctrShowPersonDetails.lbAddress.Text = _User.Person.Address;
             ctrShowPersonDetails.lbCountry.Text = clsCountries.Find(_User.Person.NationalityCountryID).CountryName;
-            ctrShowPersonDetails.lbGendor.Text = _User.Person.Gendor;
 
-            if (ctrShowPersonDetails.lbGendor.Text == "Male")
+            // Convert gender to readable text
+            string genderText = _User.Person.Gendor == 0 ? "Male" :
+                                _User.Person.Gendor == 1 ? "Female" : "Unknown";
+            ctrShowPersonDetails.lbGendor.Text = genderText;
+
+            // Set gender icon
+            if (genderText == "Male")
                 ctrShowPersonDetails.pbGendor.Image = Properties.Resources.patient_boy;
-            else if (ctrShowPersonDetails.lbGendor.Text == "Female")
+            else if (genderText == "Female")
                 ctrShowPersonDetails.pbGendor.Image = Properties.Resources.user_female;
 
             ctrShowPersonDetails.lbPhone.Text = _User.Person.Phone.ToString();
             ctrShowPersonDetails.lbDateOfBirth.Text = _User.Person.DateOfBirth.ToString();
 
+            // Load image or fallback to gender-based default
             if (!string.IsNullOrEmpty(_User.Person.ImagePath))
             {
                 ctrShowPersonDetails.pictureBox1.Load(_User.Person.ImagePath);
             }
             else
             {
-                if (ctrShowPersonDetails.lbGendor.Text == "Male")
-                    ctrShowPersonDetails.pictureBox1.Image = Properties.Resources.patient_boy;
-                else if (ctrShowPersonDetails.lbGendor.Text == "Female")
-                    ctrShowPersonDetails.pictureBox1.Image = Properties.Resources.person_girl;
+                ctrShowPersonDetails.pictureBox1.Image = genderText == "Male"
+                    ? Properties.Resources.patient_boy
+                    : Properties.Resources.person_girl;
             }
 
             lbUserID.Text = _User.UserID.ToString();
@@ -95,7 +100,7 @@ namespace DLVDProject
 
         private void mtbCurrentPassword_Validating(object sender, CancelEventArgs e)
         {
-            if(clsUsers.Find(clsUsers.LoggedInUserID).Password.ToString() != mtbCurrentPassword.Text.ToString())
+            if(clsUsers.Find(clsGlobalClass.users.UserID).Password.ToString() != mtbCurrentPassword.Text.ToString())
             {
                 errorProvider1.SetError(mtbCurrentPassword, "You entered A worong password"); // Clear the error
                 mtbConfermNewPassword.ReadOnly = true;
@@ -176,8 +181,14 @@ namespace DLVDProject
             if (_User.Save())
             {
                 MessageBox.Show("User saved successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                string FileName = "C:\\Users\\messi\\Desktop\\DLVDProject\\DLVDProject\\LoginInfo.txt";
-                ReplaceLineInFile(FileName,1,mtbConfermNewPassword.Text);
+
+                //string FileName = "C:\\Users\\messi\\Desktop\\DLVDProject\\DLVDProject\\Login\\LoginInfo.txt";
+                 string currentDirectory = System.IO.Directory.GetCurrentDirectory();
+                 string fileName = "LoginInfo.txt";
+                string _FileName = System.IO.Path.Combine(currentDirectory, fileName);
+
+
+                ReplaceLineInFile(_FileName, 1,mtbConfermNewPassword.Text);
             }
             else
             {

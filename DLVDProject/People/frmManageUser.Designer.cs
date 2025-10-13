@@ -37,7 +37,7 @@ namespace DLVDProject
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             this.label1 = new System.Windows.Forms.Label();
             this.lbr = new System.Windows.Forms.Label();
-            this.Lbrecord = new System.Windows.Forms.Label();
+            this.LbRecord = new System.Windows.Forms.Label();
             this.cbFilter = new System.Windows.Forms.ComboBox();
             this.mtbSearch = new System.Windows.Forms.MaskedTextBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
@@ -80,15 +80,15 @@ namespace DLVDProject
             this.lbr.TabIndex = 5;
             this.lbr.Text = "# Record : ";
             // 
-            // Lbrecord
+            // LbRecord
             // 
-            this.Lbrecord.AutoSize = true;
-            this.Lbrecord.Font = new System.Drawing.Font("PMingLiU-ExtB", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Lbrecord.Location = new System.Drawing.Point(132, 20);
-            this.Lbrecord.Name = "Lbrecord";
-            this.Lbrecord.Size = new System.Drawing.Size(57, 28);
-            this.Lbrecord.TabIndex = 6;
-            this.Lbrecord.Text = "N/A";
+            this.LbRecord.AutoSize = true;
+            this.LbRecord.Font = new System.Drawing.Font("PMingLiU-ExtB", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.LbRecord.Location = new System.Drawing.Point(132, 20);
+            this.LbRecord.Name = "LbRecord";
+            this.LbRecord.Size = new System.Drawing.Size(57, 28);
+            this.LbRecord.TabIndex = 6;
+            this.LbRecord.Text = "N/A";
             // 
             // cbFilter
             // 
@@ -114,7 +114,6 @@ namespace DLVDProject
             this.mtbSearch.Size = new System.Drawing.Size(185, 31);
             this.mtbSearch.TabIndex = 8;
             this.mtbSearch.Visible = false;
-            this.mtbSearch.MaskInputRejected += new System.Windows.Forms.MaskInputRejectedEventHandler(this.mtbSearch_MaskInputRejected);
             this.mtbSearch.TextChanged += new System.EventHandler(this.mtbSearch_TextChanged);
             this.mtbSearch.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.mtbSearch_KeyPress);
             // 
@@ -177,7 +176,7 @@ namespace DLVDProject
             // groupBox2
             // 
             this.groupBox2.Controls.Add(this.lbr);
-            this.groupBox2.Controls.Add(this.Lbrecord);
+            this.groupBox2.Controls.Add(this.LbRecord);
             this.groupBox2.Controls.Add(this.btnClose);
             this.groupBox2.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.groupBox2.Location = new System.Drawing.Point(0, 562);
@@ -185,6 +184,7 @@ namespace DLVDProject
             this.groupBox2.Size = new System.Drawing.Size(1019, 100);
             this.groupBox2.TabIndex = 10;
             this.groupBox2.TabStop = false;
+            this.groupBox2.Enter += new System.EventHandler(this.groupBox2_Enter);
             // 
             // btnClose
             // 
@@ -226,7 +226,6 @@ namespace DLVDProject
             this.DGVUserList.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.DGVUserList.Size = new System.Drawing.Size(1011, 361);
             this.DGVUserList.TabIndex = 2;
-            this.DGVUserList.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGVUserList_CellContentClick);
             // 
             // contextMenuStrip2
             // 
@@ -299,7 +298,7 @@ namespace DLVDProject
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.Label lbr;
-        private System.Windows.Forms.Label Lbrecord;
+        private System.Windows.Forms.Label LbRecord;
         private System.Windows.Forms.ComboBox cbFilter;
         private System.Windows.Forms.MaskedTextBox mtbSearch;
         private System.Windows.Forms.GroupBox groupBox1;

@@ -13,7 +13,7 @@ namespace DVLD_DataAccessLayer
     public class clsPersonData
     {
         public static int AddNewPerson(string FirstName, string SecondName, string ThirdName, string LastName, string NationalNo, DateTime? DateOfBirth,
-               string Gendor, string Address, int Phone, string Email, int NationalityCountryID, string ImagePath)
+               short Gendor, string Address, int Phone, string Email, int NationalityCountryID, string ImagePath)
         {
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionstring);
             string query = @"INSERT INTO People (FirstName , SecondName , ThirdName ,LastName, NationalNO ,DateOfBirth , 
@@ -25,16 +25,16 @@ namespace DVLD_DataAccessLayer
             SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("FirstName", FirstName);
             command.Parameters.AddWithValue("SecondName", SecondName);
-            command.Parameters.AddWithValue("ThirdName", ThirdName);
+            command.Parameters.AddWithValue("ThirdName", string.IsNullOrWhiteSpace(ThirdName) ? DBNull.Value : (object)ThirdName);
             command.Parameters.AddWithValue("LastName", LastName);
             command.Parameters.AddWithValue("NationalNo", NationalNo);
-            command.Parameters.AddWithValue("DateOfBirth", DateOfBirth);
+            command.Parameters.AddWithValue("DateOfBirth", (object)DateOfBirth ?? DBNull.Value);
             command.Parameters.AddWithValue("Gendor", Gendor);
             command.Parameters.AddWithValue("Address", Address);
             command.Parameters.AddWithValue("Phone", Phone);
-            command.Parameters.AddWithValue("Email", Email);
+            command.Parameters.AddWithValue("Email", string.IsNullOrWhiteSpace(Email) ? DBNull.Value : (object)Email);
             command.Parameters.AddWithValue("NationalityCountryID", NationalityCountryID);
-            command.Parameters.AddWithValue("ImagePath", ImagePath);
+            command.Parameters.AddWithValue("ImagePath", string.IsNullOrWhiteSpace(ImagePath) ? DBNull.Value : (object)ImagePath);
 
             int PersonID = -1;
 
@@ -58,8 +58,8 @@ namespace DVLD_DataAccessLayer
             return PersonID;
         }
 
-        public static bool UpdatePerson(int personID, string FirstName, string SecondName, string ThirdName, string LastName  ,string NationalNo, DateTime DateOfBirth,
-            string Gendor, string Address, int Phone,  string Email, int NationalityCountryID, string ImagePath)
+        public static bool UpdatePerson(int personID, string FirstName, string SecondName, string ThirdName, string LastName, string NationalNo, DateTime DateOfBirth,
+            short Gendor, string Address, int Phone, string Email, int NationalityCountryID, string ImagePath)
         {
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionstring);
 
@@ -83,16 +83,17 @@ namespace DVLD_DataAccessLayer
             command.Parameters.AddWithValue("@PersonID", personID);
             command.Parameters.AddWithValue("@FirstName", FirstName);
             command.Parameters.AddWithValue("@SecondName", SecondName);
-            command.Parameters.AddWithValue("@ThirdName", ThirdName);
+            command.Parameters.AddWithValue("@ThirdName", string.IsNullOrWhiteSpace(ThirdName) ? DBNull.Value : (object)ThirdName);
             command.Parameters.AddWithValue("@LastName", LastName);
             command.Parameters.AddWithValue("@NationalNo", NationalNo);
             command.Parameters.AddWithValue("@DateOfBirth", DateOfBirth);
             command.Parameters.AddWithValue("@Gendor", Gendor);
             command.Parameters.AddWithValue("@Address", Address);
             command.Parameters.AddWithValue("@Phone", Phone);
-            command.Parameters.AddWithValue("@Email", Email);
+            command.Parameters.AddWithValue("@Email", string.IsNullOrWhiteSpace(Email) ? DBNull.Value : (object)Email);
             command.Parameters.AddWithValue("@NationalityCountryID", NationalityCountryID);
-            command.Parameters.AddWithValue("@ImagePath", ImagePath);
+            command.Parameters.AddWithValue("@ImagePath", string.IsNullOrWhiteSpace(ImagePath) ? DBNull.Value : (object)ImagePath);
+
             int rowsAffected;
 
             try
@@ -109,12 +110,12 @@ namespace DVLD_DataAccessLayer
             {
                 connection.Close();
             }
-                return rowsAffected > 0;
+            return rowsAffected > 0;
         }
 
-        public static bool GetPersonById( int personID, ref string firstName,ref string secondName,ref string thirdName,
-                   ref string nationalNo,ref string lastName,ref DateTime dateOfBirth,ref string gendor,
-                 ref  string address,ref string email,ref int phone,ref int nationalityCountryID,ref string imagePath)
+        public static bool GetPersonById(int personID, ref string firstName, ref string secondName, ref string thirdName,
+                   ref string nationalNo, ref string lastName, ref DateTime dateOfBirth, ref short gendor,
+                 ref string address, ref string email, ref int phone, ref int nationalityCountryID, ref string imagePath)
         {
             bool IsFound = false;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionstring);
@@ -130,18 +131,17 @@ namespace DVLD_DataAccessLayer
                 {
                     IsFound = true;
                     firstName = Reader["FirstName"].ToString();
-                    secondName = Reader["secondName"].ToString();
-                    thirdName = Reader["thirdname"].ToString();
+                    secondName = Reader["SecondName"].ToString();
+                    thirdName = Reader["ThirdName"] == DBNull.Value ? null : Reader["ThirdName"].ToString();
                     lastName = Reader["LastName"].ToString();
                     address = Reader["Address"].ToString();
-                    nationalNo = Reader["nationalNo"].ToString();
-                    dateOfBirth =Convert.ToDateTime( Reader["dateOfBirth"]);
-                    gendor = Reader["gendor"].ToString();
-                    imagePath = Reader["imagePath"].ToString();
-                    phone = Convert.ToInt32( Reader["Phone"]);
-                    nationalityCountryID = Convert.ToInt32( Reader["nationalityCountryID"]);
-                    email = Reader["Email"].ToString();
-
+                    nationalNo = Reader["NationalNo"].ToString();
+                    dateOfBirth = Reader["DateOfBirth"] == DBNull.Value ? DateTime.MinValue : Convert.ToDateTime(Reader["DateOfBirth"]);
+                    gendor = (byte)Reader["Gendor"];
+                    imagePath = Reader["ImagePath"] == DBNull.Value ? null : Reader["ImagePath"].ToString();
+                    phone = Convert.ToInt32(Reader["Phone"]);
+                    nationalityCountryID = Convert.ToInt32(Reader["NationalityCountryID"]);
+                    email = Reader["Email"] == DBNull.Value ? null : Reader["Email"].ToString();
                 }
                 Reader.Close();
             }
@@ -155,8 +155,9 @@ namespace DVLD_DataAccessLayer
             }
             return IsFound;
         }
+
         public static bool GetPersonByNationalNo(ref int personID, ref string firstName, ref string secondName, ref string thirdName,
-                string nationalNo, ref string lastName, ref DateTime dateOfBirth, ref string gendor,
+                string nationalNo, ref string lastName, ref DateTime dateOfBirth, ref short gendor,
              ref string address, ref string email, ref int phone, ref int nationalityCountryID, ref string imagePath)
         {
             bool IsFound = false;
@@ -164,7 +165,7 @@ namespace DVLD_DataAccessLayer
             string query = "SELECT * FROM People WHERE NationalNO = @NationalNO;";
 
             SqlCommand command = new SqlCommand(query, connection);
-            command.Parameters.AddWithValue("nationalNo", nationalNo);
+            command.Parameters.AddWithValue("NationalNo", nationalNo);
             try
             {
                 connection.Open();
@@ -173,18 +174,17 @@ namespace DVLD_DataAccessLayer
                 {
                     IsFound = true;
                     firstName = Reader["FirstName"].ToString();
-                    secondName = Reader["secondName"].ToString();
-                    thirdName = Reader["thirdname"].ToString();
+                    secondName = Reader["SecondName"].ToString();
+                    thirdName = Reader["ThirdName"] == DBNull.Value ? null : Reader["ThirdName"].ToString();
                     lastName = Reader["LastName"].ToString();
                     address = Reader["Address"].ToString();
-                    dateOfBirth = Convert.ToDateTime(Reader["dateOfBirth"]);
-                    gendor = Reader["gendor"].ToString();
-                    imagePath = Reader["imagePath"].ToString();
+                    dateOfBirth = Reader["DateOfBirth"] == DBNull.Value ? DateTime.MinValue : Convert.ToDateTime(Reader["DateOfBirth"]);
+                    gendor = (byte)Reader["Gendor"];
+                    imagePath = Reader["ImagePath"] == DBNull.Value ? null : Reader["ImagePath"].ToString();
                     phone = Convert.ToInt32(Reader["Phone"]);
-                    nationalityCountryID = Convert.ToInt32(Reader["nationalityCountryID"]);
+                    nationalityCountryID = Convert.ToInt32(Reader["NationalityCountryID"]);
                     personID = Convert.ToInt32(Reader["PersonID"]);
-                    email = Reader["Email"].ToString();
-
+                    email = Reader["Email"] == DBNull.Value ? null : Reader["Email"].ToString();
                 }
                 Reader.Close();
             }
@@ -198,7 +198,6 @@ namespace DVLD_DataAccessLayer
             }
             return IsFound;
         }
-
 
         public static bool IsPersonExist(string NationalNo)
         {
@@ -208,13 +207,12 @@ namespace DVLD_DataAccessLayer
 
             SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("NationalNo", NationalNo);
-            
+
             try
             {
                 connection.Open();
                 SqlDataReader reader = command.ExecuteReader();
                 IsFound = reader.HasRows;
-                    
                 reader.Close();
             }
             catch (Exception ex)
@@ -242,7 +240,6 @@ namespace DVLD_DataAccessLayer
                 connection.Open();
                 SqlDataReader reader = command.ExecuteReader();
                 IsFound = reader.HasRows;
-
                 reader.Close();
             }
             catch (Exception ex)
@@ -260,12 +257,19 @@ namespace DVLD_DataAccessLayer
         {
             DataTable dt = new DataTable();
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionstring);
-            string query = @"select People.* , Countries.CountryName from People inner join Countries on 
-Countries.CountryID = People.NationalityCountryID;
+            string query = @"
+    SELECT 
+        People.*,
+        Countries.CountryName,
+        CASE 
+            WHEN People.Gendor = 0 THEN 'Male'
+            WHEN People.Gendor = 1 THEN 'Female'
+            ELSE 'Unknown'
+        END AS Gender
+    FROM People
+    INNER JOIN Countries ON Countries.CountryID = People.NationalityCountryID;";
 
-";
             SqlCommand command = new SqlCommand(query, connection);
-            //  command.Parameters.AddWithValue("Account_Number",AccountNumber);
             try
             {
                 connection.Open();
@@ -273,8 +277,6 @@ Countries.CountryID = People.NationalityCountryID;
                 if (Reader.HasRows)
                 {
                     dt.Load(Reader);
-
-
                 }
                 Reader.Close();
             }
@@ -283,7 +285,9 @@ Countries.CountryID = People.NationalityCountryID;
                 Console.WriteLine("Error " + ex.ToString());
             }
             finally
-            { connection.Close(); }
+            {
+                connection.Close();
+            }
             return dt;
         }
 
@@ -291,8 +295,8 @@ Countries.CountryID = People.NationalityCountryID;
         {
             int RowsAffected = 0;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionstring);
-            string query = "Delete from people where PersonID = @personID;";
-            SqlCommand command = new SqlCommand(query,connection);
+            string query = "DELETE FROM People WHERE PersonID = @PersonID;";
+            SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("PersonID", personID);
             try
             {
@@ -301,16 +305,19 @@ Countries.CountryID = People.NationalityCountryID;
             }
             catch (Exception)
             {
-                
             }
-            finally { connection.Close(); }
+            finally
+            {
+                connection.Close();
+            }
             return RowsAffected > 0;
         }
+
         public static int GetCount()
         {
             int Count = 0;
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionstring);
-            string query = "Select Count(PersonID) from People ";
+            string query = "SELECT COUNT(PersonID) FROM People";
             SqlCommand command = new SqlCommand(query, connection);
             try
             {
@@ -322,12 +329,14 @@ Countries.CountryID = People.NationalityCountryID;
                 }
                 Reader.Close();
             }
-            catch (Exception ex) {/* Console.WriteLine("Error " + ex.ToString());*/ }
-            finally { connection.Close(); }
+            catch (Exception)
+            {
+            }
+            finally
+            {
+                connection.Close();
+            }
             return Count;
         }
-
-
     }
-
 }

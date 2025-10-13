@@ -45,13 +45,13 @@
             this.lbUserName = new System.Windows.Forms.Label();
             this.lb = new System.Windows.Forms.Label();
             this.lbUserID = new System.Windows.Forms.Label();
-            this.ctrShowPersonDetails = new DLVDProject.ctrShowPersonDetails();
             this.pictureBox12 = new System.Windows.Forms.PictureBox();
             this.pictureBox13 = new System.Windows.Forms.PictureBox();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
+            this.ctrShowPersonDetails = new DLVDProject.ctrShowPersonDetails();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox12)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox13)).BeginInit();
@@ -225,14 +225,6 @@
             this.lbUserID.TabIndex = 1;
             this.lbUserID.Text = "N/A";
             // 
-            // ctrShowPersonDetails
-            // 
-            this.ctrShowPersonDetails.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
-            this.ctrShowPersonDetails.Location = new System.Drawing.Point(12, 12);
-            this.ctrShowPersonDetails.Name = "ctrShowPersonDetails";
-            this.ctrShowPersonDetails.Size = new System.Drawing.Size(1124, 344);
-            this.ctrShowPersonDetails.TabIndex = 132;
-            // 
             // pictureBox12
             // 
             this.pictureBox12.BackColor = System.Drawing.Color.Transparent;
@@ -289,11 +281,19 @@
             // 
             this.errorProvider1.ContainerControl = this;
             // 
+            // ctrShowPersonDetails
+            // 
+            this.ctrShowPersonDetails.Location = new System.Drawing.Point(12, 12);
+            this.ctrShowPersonDetails.Name = "ctrShowPersonDetails";
+            this.ctrShowPersonDetails.Size = new System.Drawing.Size(1075, 363);
+            this.ctrShowPersonDetails.TabIndex = 147;
+            // 
             // frmChangePassword
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1189, 627);
+            this.Controls.Add(this.ctrShowPersonDetails);
             this.Controls.Add(this.pictureBox12);
             this.Controls.Add(this.pictureBox13);
             this.Controls.Add(this.lbSave);
@@ -308,7 +308,6 @@
             this.Controls.Add(this.pictureBox2);
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.ctrShowPersonDetails);
             this.Name = "frmChangePassword";
             this.Text = "frmChangePassword";
             this.Load += new System.EventHandler(this.frmChangePassword_Load);
@@ -347,7 +346,7 @@
         private System.Windows.Forms.Label lbUserName;
         private System.Windows.Forms.Label lb;
         private System.Windows.Forms.Label lbUserID;
-        private ctrShowPersonDetails ctrShowPersonDetails;
         private System.Windows.Forms.ErrorProvider errorProvider1;
+        private ctrShowPersonDetails ctrShowPersonDetails;
     }
 }

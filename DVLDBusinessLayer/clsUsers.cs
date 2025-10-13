@@ -16,7 +16,7 @@ namespace DLVDProject
         enum enMode { Add, Update }
         enMode Mode;
         public clsPerson Person = new clsPerson();
-        static clsPerson StaticPerson = new clsPerson();
+       // static clsPerson StaticPerson = new clsPerson();
         
         public static int LoggedInUserID { get; set; }
         public int UserID { get; set; }
@@ -32,6 +32,7 @@ namespace DLVDProject
             this.IsActive = isActive;
             this.Person = person;
             Mode = enMode.Update;
+            
         }
 
         public clsUsers()
@@ -46,6 +47,8 @@ namespace DLVDProject
 
         private bool _AddNewUser()
         {
+            clsPerson person = new clsPerson();
+            if ((person = clsPerson.Find(this.Person.PersonID)) == null) return false;
                 this.UserID = clsUsersData.AddUser(this.UserName , this.Password , this.IsActive ,this.Person.PersonID);
                 return this.UserID != -1;
         }
@@ -119,7 +122,16 @@ namespace DLVDProject
             }
             return false;
         }
+        
+        public static int GetCount()
+        {
+            return clsUsersData.GetCount();
+        }
 
+        public static bool IsUserExistByUserName(string UserName)
+        {
+            return clsUsersData.IsUserExistByUserName(UserName);
+        }
         public static bool IsUserExistByPersonID(int PersonID)
         {
             return clsUsersData.IsUserExistByPersonID(PersonID);

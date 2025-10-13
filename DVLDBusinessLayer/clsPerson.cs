@@ -21,13 +21,13 @@ namespace DVLDBusinessLayer
         public string ThirdName { get; set; }
         public string LastName { get; set; }
         public DateTime DateOfBirth { get; set; }
-        public string Gendor { get; set; }
+        public short Gendor { get; set; }
         public string Address { get; set; }
         public int Phone { get; set; }
         public string Email { get; set; }
         public int NationalityCountryID { get; set; }
         public string ImagePath { get; set; }
-
+        public clsCountries countireinfo { get; set; }
 
         // Constructors
         public clsPerson()
@@ -39,7 +39,6 @@ namespace DVLDBusinessLayer
             this.NationalNo = string.Empty;
             this.LastName = string.Empty;
             this.DateOfBirth = DateTime.Now;
-            this.Gendor = string.Empty;
             this.Address = string.Empty;
             this.Phone = 0;
             this.Email = string.Empty;
@@ -48,7 +47,7 @@ namespace DVLDBusinessLayer
             Mode = enMode.Add;
         }
         public clsPerson(int personID, string firstName, string secondName, string thirdName,
-                   string nationalNo, string lastName, DateTime dateOfBirth, string gendor,
+                   string nationalNo, string lastName, DateTime dateOfBirth, short gendor,
                    string address, string email, int phone, int nationalityCountryID, string imagePath)
         {
             this.PersonID = personID;
@@ -65,6 +64,7 @@ namespace DVLDBusinessLayer
             this.NationalityCountryID = nationalityCountryID;
             this.ImagePath = imagePath;
             this.Mode = enMode.Update;
+            this.countireinfo = clsCountries.Find(nationalityCountryID);
         }
 
         public static DataTable GetData()
@@ -93,7 +93,7 @@ namespace DVLDBusinessLayer
         public static clsPerson Find(int PersonID)
         {
             string firstName = ""; string secondName = ""; string thirdName = "";
-            string nationalNo = ""; string lastName = ""; DateTime dateOfBirth = DateTime.Now; string gendor = "";
+            string nationalNo = ""; string lastName = ""; DateTime dateOfBirth = DateTime.Now; short gendor = 0;
             string address = ""; string email = ""; int phone = 0; int nationalityCountryID = 0; string imagePath = "";
             if (clsPersonData.GetPersonById(PersonID, ref firstName, ref secondName, ref thirdName,
                    ref nationalNo, ref lastName, ref dateOfBirth, ref gendor,
@@ -109,7 +109,7 @@ namespace DVLDBusinessLayer
         public static clsPerson Find(string NationalNO)
         {
             string firstName = ""; string secondName = ""; string thirdName = "";
-            int PersonID = -1; string lastName = ""; DateTime dateOfBirth = DateTime.Now; string gendor = "";
+            int PersonID = -1; string lastName = ""; DateTime dateOfBirth = DateTime.Now; short gendor = 0;
             string address = ""; string email = ""; int phone = 0; int nationalityCountryID = 0; string imagePath = "";
             if (clsPersonData.GetPersonByNationalNo(ref PersonID, ref firstName, ref secondName, ref thirdName,
                    NationalNO, ref lastName, ref dateOfBirth, ref gendor,

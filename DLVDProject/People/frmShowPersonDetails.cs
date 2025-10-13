@@ -17,6 +17,8 @@ namespace DLVDProject
         public frmShowPersonDetails(int PersonID)
         {
             InitializeComponent();
+            ctrShowDetails.LoadData(PersonID);
+            //ctrShowDetails.personid = PersonID;
             _PersonID = PersonID;
         }
         private void lbSetImage_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
@@ -25,40 +27,46 @@ namespace DLVDProject
             frm.ShowDialog();
 
 
+
         }
-        void AssignValues(clsPerson person)
+        public int PersonID
         {
-
-            ctrShowDetails.lbPersonID.Text = person.PersonID.ToString();
-            ctrShowDetails.lbName.Text = person.FirstName + " " + person.SecondName + " " + person.ThirdName + " " + person.LastName;
-            ctrShowDetails.lbEmail.Text = person.Email;
-            ctrShowDetails.lbNationalNo.Text = person.NationalNo;
-            ctrShowDetails.lbAddress.Text = person.Address;
-            ctrShowDetails.lbCountry.Text = clsCountries.Find(person.NationalityCountryID).CountryName;
-            ctrShowDetails.lbGendor.Text = person.Gendor;
-            if (ctrShowDetails.lbGendor.Text == "Male")
-                ctrShowDetails.pbGendor.Image = Properties.Resources.patient_boy;
-            else if (ctrShowDetails.lbGendor.Text == "Female")
-                ctrShowDetails.pbGendor.Image = Properties.Resources.user_female;
-
-            ctrShowDetails.lbNationalNo.Text = person.NationalNo;
-            ctrShowDetails.lbPhone.Text = person.Phone.ToString();
-            ctrShowDetails.lbDateOfBirth.Text = person.DateOfBirth.ToString();
-            if (person.ImagePath != "") { ctrShowDetails.pictureBox1.Load(person.ImagePath); }
-            else
-            {
-                if (ctrShowDetails.lbGendor.Text == "Male")
-                    ctrShowDetails.pictureBox1.Image = Properties.Resources.patient_boy;
-                else if (ctrShowDetails.lbGendor.Text == "Female")
-                    ctrShowDetails.pictureBox1.Image = Properties.Resources.person_girl;
-
-            }
-
+            get { return _PersonID; }
         }
+
+        /*    void AssignValues(clsPerson person)
+{
+
+ctrShowDetails.lbPersonID.Text = person.PersonID.ToString();
+ctrShowDetails.lbName.Text = person.FirstName + " " + person.SecondName + " " + person.ThirdName + " " + person.LastName;
+ctrShowDetails.lbEmail.Text = person.Email;
+ctrShowDetails.lbNationalNo.Text = person.NationalNo;
+ctrShowDetails.lbAddress.Text = person.Address;
+ctrShowDetails.lbCountry.Text = clsCountries.Find(person.NationalityCountryID).CountryName;
+ctrShowDetails.lbGendor.Text = person.Gendor.ToString();
+if (ctrShowDetails.lbGendor.Text == "Male")
+ctrShowDetails.pbGendor.Image = Properties.Resources.patient_boy;
+else if (ctrShowDetails.lbGendor.Text == "Female")
+ctrShowDetails.pbGendor.Image = Properties.Resources.user_female;
+
+ctrShowDetails.lbNationalNo.Text = person.NationalNo;
+ctrShowDetails.lbPhone.Text = person.Phone.ToString();
+ctrShowDetails.lbDateOfBirth.Text = person.DateOfBirth.ToString();
+if (person.ImagePath != "") { ctrShowDetails.pictureBox1.Load(person.ImagePath); }
+else
+{
+if (ctrShowDetails.lbGendor.Text == "Male")
+ctrShowDetails.pictureBox1.Image = Properties.Resources.patient_boy;
+else if (ctrShowDetails.lbGendor.Text == "Female")
+ctrShowDetails.pictureBox1.Image = Properties.Resources.person_girl;
+
+}
+
+}
+*/
         private void frmShowDetails_Load(object sender, EventArgs e)
         {
-            clsPerson clsPerson = clsPerson.Find(_PersonID);
-            AssignValues(clsPerson);
+            
         }
 
         private void btnClose_Click(object sender, EventArgs e)

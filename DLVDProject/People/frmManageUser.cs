@@ -1,15 +1,6 @@
-﻿using DVLDBusinessLayer;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System;
 using System.Data;
-using System.Diagnostics.Eventing.Reader;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using DVLDBusinessLayer;
 namespace DLVDProject
 {
     public partial class frmManageUser : Form
@@ -21,17 +12,10 @@ namespace DLVDProject
         private void _RefreshContactsList()
         {
             DGVUserList.DataSource = clsUsers.GetData();
+            LbRecord.Text = clsUsers.GetCount().ToString();
+            //DGVUserList.DataSource = clsUsers.GetData();
+            //LbRecord.Text = clsUsers.GetCount();
         }
-        private void groupBox1_Enter(object sender, EventArgs e)
-        {
-
-        }
-
-        private void DGVUserList_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
-
         private void frmManageUser_Load(object sender, EventArgs e)
         {
             _RefreshContactsList();
@@ -42,12 +26,7 @@ namespace DLVDProject
             this.Close();
         }
 
-        private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
-        {
 
-        }
-         
-        
         private void editToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmAdd_UpdateUser frmAdd_UdateUser = new frmAdd_UpdateUser((int)DGVUserList.CurrentRow.Cells[0].Value);
@@ -57,9 +36,9 @@ namespace DLVDProject
 
         private void btnAddUser_Click(object sender, EventArgs e)
         {
-            
+
             frmAdd_UpdateUser frmAdd_UdateUser = new frmAdd_UpdateUser(-1);
-            frmAdd_UdateUser.ShowDialog();  
+            frmAdd_UdateUser.ShowDialog();
             _RefreshContactsList();
         }
 
@@ -121,10 +100,9 @@ namespace DLVDProject
 
         bool _IsActriveMode = false;
 
-
         private void mtbSearch_TextChanged(object sender, EventArgs e)
         {
-            if (cbFilter?.Text == "All" )
+            if (cbFilter?.Text == "All")
             {
                 if (DGVUserList?.DataSource is DataTable dtNone)
                 {
@@ -178,76 +156,6 @@ namespace DLVDProject
             }
         }
 
-        /*        private void mtbSearch_TextChanged(object sender, EventArgs e)
-                {
-
-                    if (DGVUserList?.DataSource is DataTable dt && !string.IsNullOrWhiteSpace(cbFilter?.Text))
-                    {
-
-
-                        string columnName = cbFilter.Text;
-                        string searchText;
-                       //* if (_IsActriveMode)
-                        {
-                            if (cbFilterIsActive.Text == "yes") searchText = "1";
-                            if (cbFilterIsActive.Text == "No") searchText = "0";
-                            else searchText = ""; ;
-                            // Escape single quotes
-
-                        }//*
-                         if (cbFilter.Text == "None")
-                            searchText = "";
-                         else
-                                    searchText = mtbSearch.Text.Replace("'", "''"); // Escape single quotes
-
-                        // Check if the selected column exists in the DataTable
-                        if (!dt.Columns.Contains(columnName))
-                        {
-                            return; // Don't filter if the column doesn't exist in the DataTable
-                        }
-
-                        Type columnType = dt.Columns[columnName].DataType;
-
-                        // Clear filter if search text is empty
-                        if (string.IsNullOrWhiteSpace(searchText))
-                        {
-                            dt.DefaultView.RowFilter = ""; // Clear any existing filter
-                        if (string.IsNullOrWhiteSpace(cbFilterIsActive.Text))
-                                    return;
-                        }
-
-                        // Apply filter based on column type
-                        if (_IsActriveMode)
-                        {
-                            string filterValue = cbFilterIsActive.Text.Trim().ToLower();
-
-                            if (filterValue == "yes")
-                                dt.DefaultView.RowFilter = $"[{columnName}] = 1";
-                            else if (filterValue == "no")
-                                dt.DefaultView.RowFilter = $"[{columnName}] = 0";
-                            else
-                                dt.DefaultView.RowFilter = "";
-
-                        }
-                        else
-                        if (columnType == typeof(string))
-                        {
-                            // For string columns, we perform a LIKE operation
-                            dt.DefaultView.RowFilter = $"{columnName} LIKE '%{searchText}%'";
-                        }
-                        else
-                        {
-                            // For non-string columns, we convert to string and apply LIKE operation
-                            dt.DefaultView.RowFilter = $"Convert([{columnName}], 'System.String') LIKE '%{searchText}%'";
-                        }
-                    }
-                }
-        */
-
-        private void mtbSearch_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
-        {
-
-        }
 
         private void mtbSearch_KeyPress(object sender, KeyPressEventArgs e)
         {
@@ -290,7 +198,19 @@ namespace DLVDProject
         private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmShowUserDetails frmShowUserDetails = new frmShowUserDetails((int)DGVUserList.CurrentRow.Cells[0].Value);
-            frmShowUserDetails.ShowDialog();    
+            frmShowUserDetails.ShowDialog();
+
+            _RefreshContactsList();
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void groupBox2_Enter(object sender, EventArgs e)
+        {
+
         }
     }
 }

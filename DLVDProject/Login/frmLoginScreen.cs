@@ -16,8 +16,11 @@ namespace DLVDProject
     public partial class frmLoginScreen : Form
     {
 
-        List<string> _lines;
-        string _FileName = "C:\\Users\\messi\\Desktop\\DLVDProject\\DLVDProject\\LoginInfo.txt"; // Add file extension for clarity  
+        List<string> _lines; 
+
+
+
+        // Add file extension for clarity  
         public static StreamReader _Reader = null; // Declare as a global variable        }
 
         public frmLoginScreen()
@@ -43,9 +46,13 @@ namespace DLVDProject
                     }
                 }
         }
-   
+        string _FileName;
         private void frmLoginScreen_Load(object sender, EventArgs e)
         {
+              string currentDirectory = System.IO.Directory.GetCurrentDirectory();
+              string fileName = "LoginInfo.txt";
+            _FileName = System.IO.Path.Combine(currentDirectory, fileName);
+
             _Refresh();     
         }
         void CheckRememberMe()

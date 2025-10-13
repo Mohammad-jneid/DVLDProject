@@ -10,6 +10,9 @@ namespace DLVDProject
 {
     public class clsTestTypes
     {
+
+        public enum enTestType { VisionTest = 1, WrittenTest = 2, StreetTest = 3 };
+
         public int TestTypeID { get; set; }
         public string TestTypeTitle { get; set; }
         public string TestTypeDescription { get; set; }
@@ -34,6 +37,18 @@ namespace DLVDProject
         private bool _UpdateTestType()
         {
             return clsTestTypesData.UpdateTestType(this.TestTypeID, this.TestTypeTitle, this.TestTypeDescription, this.TestTypeFees);
+        }
+
+        public static clsTestTypes Find(clsTestTypes.enTestType TestTypeID)
+        {
+            string Title = "", Description = ""; float Fees = 0;
+
+            if (clsTestTypesData.GetTestTypeInfoByID((int)TestTypeID, ref Title, ref Description, ref Fees))
+
+                return new clsTestTypes((int)TestTypeID, Title, Description, Fees);
+            else
+                return null;
+
         }
 
         public static clsTestTypes Find(int testTypeID)
